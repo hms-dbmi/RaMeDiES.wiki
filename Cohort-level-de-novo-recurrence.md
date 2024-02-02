@@ -33,3 +33,5 @@ usage: ramediesDN.py [-h] [--variant_annots VARIANT_ANNOTS] [--i I] [--M M]
                      [--metadata_run_mode] [--force_overwrite]
                      [--no_qual_track]
 ```
+
+## Metadata mode

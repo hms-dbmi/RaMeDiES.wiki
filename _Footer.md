@@ -1,0 +1,1 @@
+<p style="text-align: center;">RaMeDiES | Last updated: February 2024</p>

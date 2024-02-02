@@ -18,7 +18,7 @@ python ramediesDN.py --i=/path/to/processed/variant/input
 3. `*out_muttargs_list_DN_ID.txt` contains per-gene mutational targets for all variants present in the input VCF list.
 4. `*out_DN_results.txt` contains resulting per-gene P-values with indications for genes that passed the weighted FDR of 5% and 10%. In addition, the Bonferroni correction factor (should be ~16,354) will be printed and can be used to conservatively adjust P-values and weighted Q-values.
 
-*Output files 1, 2 and 3 will be used as input for running in [metadata mode](). 
+*Output files 1, 2 and 3 will be used as input for running in [metadata mode](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence#metadata-mode). 
 
 ## Parameters
 

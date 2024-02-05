@@ -1,6 +1,16 @@
 Welcome to the RaMeDiES wiki!
 
-Here you will find details about our three statistical models and how to customize your runs. 
+Our statistical models operate at the level of mutational targets, [enabling cross-cohort analyses](https://github.com/hms-dbmi/RaMeDiES/wiki/Metaanalyses) of rare disease patients which will be essential for improved disease gene discovery and diagnosis!  **We highly encourage you to share summary statistics of your rare disease cohort for this purpose!**
 
-Our statistical models operate at the level of mutational targets, [enabling cross-cohort analyses](https://github.com/hms-dbmi/RaMeDiES/wiki/Metaanalyses) of rare disease patients! 
+Here you will find details about 
 
+* [Preparing your input variant data](https://github.com/hms-dbmi/RaMeDiES/wiki/Variant-data-input)
+* [Custom variant configuration](https://github.com/hms-dbmi/RaMeDiES/wiki/Custom-configuration)
+
+as well as how to run and customize our three statistical models
+
+* ### [_De novo_ recurrence](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence)
+* ### [Comphet recurrence](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-compound-heterozygosity)
+* ### [Individual comphets](https://github.com/hms-dbmi/RaMeDiES/wiki/Individual-level-compound-heterozygosity)
+
+Please message Mikhail Moldovan or Shilpa Kobren at {first name}_{last name} at hms.harvard.edu if you have questions or are interested in contributing to a meta-analysis! 

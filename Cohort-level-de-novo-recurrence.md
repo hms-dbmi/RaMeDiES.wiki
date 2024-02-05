@@ -12,7 +12,7 @@ RamediesDN is an ultra-fast, resource-efficient algorithm for assessing whether 
 python ramediesDN.py --i=/path/to/processed/variant/input
 ```
 
-:warning: By default, all files within the directory specified by `--i` will be considered; you must remove files from this directory if they are to be excluded. 
+:warning: By default, all properly-formatted and processed files within the directory specified by `--i` will be considered. Other file types are ignored. You must remove processed input files from this directory if they are to be excluded. 
 
 ## Expected output files*
 1. `*out_variant_count.txt` contains per-individual variant count distributions for basic quality control. For instance, if the mode variant count is only 2 but you see files with 50+ variants, those files may have variant calling or filtering issues. 

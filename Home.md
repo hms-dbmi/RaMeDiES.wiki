@@ -9,8 +9,8 @@ Here you will find details about
 
 as well as how to run and customize our three statistical models
 
-* ### [_De novo_ recurrence](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence)
-* ### [Comphet recurrence](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-compound-heterozygosity)
-* ### [Individual comphets](https://github.com/hms-dbmi/RaMeDiES/wiki/Individual-level-compound-heterozygosity)
+* [_De novo_ recurrence](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence)
+* [Comphet recurrence](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-compound-heterozygosity)
+* [Individual comphets](https://github.com/hms-dbmi/RaMeDiES/wiki/Individual-level-compound-heterozygosity)
 
 Please message Mikhail Moldovan or Shilpa Kobren at {first name}_{last name} at hms.harvard.edu if you have questions or are interested in contributing to a meta-analysis! 

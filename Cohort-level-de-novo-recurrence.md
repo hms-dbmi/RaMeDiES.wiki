@@ -2,11 +2,11 @@
 
 <img src="https://github.com/hms-dbmi/RaMeDiES/assets/509587/d4f64e0d-6404-4f99-a3e6-4fb655559ffa" alt="ramedies_denovo_schematic" width="75%" />
 
-## About
+## :sparkles: About
 
 RamediesDN is an ultra-fast, resource-efficient algorithm for assessing whether specific genes harbor more or more deleterious _de novo_ mutations across a cohort than expected by chance. 
 
-## Quick Run
+## :sparkles: Quick Run
 
 ```bash
 python ramediesDN.py --i=/path/to/processed/variant/input/
@@ -16,7 +16,7 @@ python ramediesDN.py --i=/path/to/processed/variant/input/
 
 :warning: The path specified by `--i` must end in a forward slash `/`.
 
-## Expected output files
+## :sparkles: Expected output files
 1. `{prefix}_out_DN_results.txt` contains resulting per-gene P-values with indications for genes that passed the weighted FDR thresholds specified. The Bonferroni correction factor (should be ~16,354) is also printed and can be used to conservatively adjust P-values and weighted Q-values. 
 2. `{prefix}_out_variant_count.txt` contains per-individual variant count distributions to enable basic quality control.
 
@@ -27,7 +27,7 @@ The following two summary statistics output files are created by default and can
 
 Details about each of these output files are listed below in the [Output File Details](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence#output-file-details) section.
 
-## Parameters
+## :sparkles: Parameters
 
 Print all parameters by running `python ramediesDN.py --help`. 
 
@@ -52,11 +52,11 @@ Print all parameters by running `python ramediesDN.py --help`.
 
 :exclamation: We highly recommend imposing variant functionality and MAF constraints, because ramediesDN assumes that a single gene harbors at most one _de novo_ variant. In our implementation, we filter by CADD and SpliceAI scores, but you can change this by [customizing the configuration file](https://github.com/hms-dbmi/RaMeDiES/wiki/Custom-configuration).
 
-## Meta-analysis mode
+## :sparkles: Meta-Analysis Mode
 
 Sharing individual-level patient variant data is often in violation of patients' consent to research studies and institutional and ethical policies. Sharing summary-level statistics, however, can enable critical meta-analyses with the potential to uncover new disease genes and diagnoses without compromising patient privacy and institutional data security. Our framework exports summary-level statistics including per-cohort variant counts and binned mutational targets, neither of which can be used to recover individual patient data. **We encourage publishing these summary statistics whenever possible.**
 
-### Producing summary statistics 
+### Producing Summary Statistics 
 By default, summary statistics files are produced when running ramediesDN on a collection of individual VCFs. There is an option for a quicker run to produce these same files and no other output (`--metadata_write_mode`). Suppose you have two datasets that you would like jointly analyze; the first (`dataset1`) was built from exomes with poor indel calling, and the second (`dataset2`) from genomes with high quality SNV/indel calling:  
 
 ```bash
@@ -79,7 +79,7 @@ which will output shareable files `dataset1_varcount_sums_DN.txt`, `dataset1_mut
 
 :warning: A single dataset cannot contain both exome and genome data (as the counts for variants in intronic space will only pertain to a subset of the data). 
 
-### Running a meta-analysis
+### Running a Meta-Analysis
 
 You can jointly analyze summary statistics obtained from these two different datasets with
 
@@ -92,7 +92,7 @@ python ramediesDN.py \
 --FDR=0.01,0.05,0.1
 ```
 
-## Output file details
+## :sparkles: Output File Details
 
 1. `{prefix}_out_DN_results.txt` contains per-gene tab-delimited rows with 12 columns: 
      1. `ind_list`: comma-separated list of input VCFs where a variant in this gene was observed

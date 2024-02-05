@@ -8,7 +8,7 @@ RamediesDN is an ultra-fast, resource-efficient algorithm for assessing whether 
 
 ## Quick Run
 
-```
+```bash
 python ramediesDN.py --i=/path/to/processed/variant/input/
 ```
 
@@ -59,10 +59,18 @@ Sharing individual-level patient variant data is often in violation of patients'
 ### Producing summary statistics 
 By default, summary statistics files are produced when running ramediesDN on a collection of individual VCFs. There is an option for a quicker run to produce these same files and no other output (`--metadata_write_mode`). Suppose you have two datasets that you would like jointly analyze; the first (`dataset1`) was built from exomes with poor indel calling, and the second (`dataset2`) from genomes with high quality SNV/indel calling:  
 
-```
-python ramediesDN.py --metadata_write_mode --variant_annots=C --suppress_indels --i=/full/path/to/preprocessed/VCFs/from/dataset1/ --o=dataset1
+```bash
+python ramediesDN.py \
+--metadata_write_mode \
+--variant_annots=C \
+--suppress_indels \
+--i=/full/path/to/preprocessed/VCFs/from/dataset1/ \
+--o=dataset1
 
-python ramediesDN.py --metadata_write_mode --i=/full/path/to/preprocessed/VCFs/from/dataset2/ --o=dataset2
+python ramediesDN.py \
+--metadata_write_mode \
+--i=/full/path/to/preprocessed/VCFs/from/dataset2/ \
+--o=dataset2
 ```
 
 which will output shareable files `dataset1_varcount_sums_DN.txt`, `dataset1_muttargs_list_DN_ID.txt`, `dataset2_varcount_sums_DN.txt` and `dataset2_muttargs_list_DN_ID.txt`. 
@@ -75,8 +83,13 @@ which will output shareable files `dataset1_varcount_sums_DN.txt`, `dataset1_mut
 
 You can jointly analyze summary statistics obtained from these two different datasets with
 
-```
-python ramediesDN.py --metadata_run_mode --N_probands=3000 --M=/path/to/first/dataset1,/path/to/second/dataset2 --o=joint --FDR=0.01,0.05,0.1
+```bash
+python ramediesDN.py \
+--metadata_run_mode \
+--N_probands=3000 \
+--M=/path/to/first/dataset1,/path/to/second/dataset2 \
+--o=joint \
+--FDR=0.01,0.05,0.1
 ```
 
 ## Output file details

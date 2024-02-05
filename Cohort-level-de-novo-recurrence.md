@@ -9,18 +9,23 @@ RamediesDN is an ultra-fast, resource-efficient algorithm for assessing whether 
 ## Quick Run
 
 ```
-python ramediesDN.py --i=/path/to/processed/variant/input
+python ramediesDN.py --i=/path/to/processed/variant/input/
 ```
 
-:warning: By default, all properly-formatted and processed files within the directory specified by `--i` will be considered. Other file types are ignored. You must remove processed input files from this directory if they are to be excluded. 
+:warning: By default, all properly-formatted and processed files within the directory specified by `--i` will be considered. Other file types are ignored. You must remove processed input files from this directory to exclude them. 
 
-## Expected output files*
-1. `*out_variant_count.txt` contains per-individual variant count distributions for basic quality control. For instance, if the mode variant count is only 2 but you see files with 50+ variants, those files may have variant calling or filtering issues. 
-2. `*out_varcount_sums_DN.txt` contains per-cohort variant counts.
-3. `*out_muttargs_list_DN_ID.txt` contains per-gene mutational targets for all variants present in the input VCF list.
-4. `*out_DN_results.txt` contains resulting per-gene P-values with indications for genes that passed the weighted FDR of 5% and 10%. In addition, the Bonferroni correction factor (should be ~16,354) will be printed and can be used to conservatively adjust P-values and weighted Q-values.
+:warning: The path specified by `--i` must end in a forward slash `/`.
 
-*Output files 1, 2 and 3 will be used as input for running in [metadata mode](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence#metadata-mode). 
+## Expected output files
+1. `{prefix}_out_DN_results.txt` contains resulting per-gene P-values with indications for genes that passed the weighted FDR thresholds specified. The Bonferroni correction factor (should be ~16,354) is also printed and can be used to conservatively adjust P-values and weighted Q-values. 
+2. `{prefix}_out_variant_count.txt` contains per-individual variant count distributions to enable basic quality control.
+
+The following two summary statistics output files are created by default and can be used as input for running in [meta-analysis mode](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence#metadata-mode). 
+
+3. `{prefix}_out_varcount_sums_DN.txt` contains per-cohort variant counts.
+4. `{prefix}_out_muttargs_list_DN_ID.txt` contains per-gene mutational targets for all variants present in the input VCF list.
+
+Details about each of these output files are listed below in the [Output File Details](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence#output-file-details) section.
 
 ## Parameters
 
@@ -32,18 +37,77 @@ Print all parameters by running `python ramediesDN.py --help`.
 |  `--variant_annots <>` | Types of variants considered; 'C' for coding, 'I' for intronic. Default: `CI` |
 | `--i <>`                |  Input directory containing VCFs. Must end with a forward slash (`/`). |
 | `--o <>` | Prefix for the output files. Default: `DN_result` | 
-|  `--no_qual_track`  |     Include if the input VCFs are already quality-controlled and/or do not include the quality control column. |
-|  `--CADD_thr <>` |  Minimal CADD (raw) score allowed for coding variants. Default: 0.5 |
-| `--SAI_thr <>`  | Minimal SpliceAI score for intronic regions. Default: 0.05 |
-| `--MAF <>` | MAF threshold for variant filtering. Optional parameter for which the `MAF` column in VCF has to be specified. Set to -1 for the absence of the MAF filter. default -1. |
+|  `--no_qual_track`  |     Do not output the quality control column; use this if the input variant files have already been QCed. |
+|  `--CADD_thr <>` |  :exclamation: Minimal CADD (non-Phred-scaled) score allowed for coding variants. Default: 0.5 |
+| `--SAI_thr <>`  | :exclamation: Minimal SpliceAI score allowed for intronic variants. Default: 0.05 |
+| `--MAF <>` | :exclamation: Maximal MAF (minor allele frequency) allowed for all variants. The "MAF" parameter must be specified. Default: -1 (no filter) |
 | `--FDR <>` | Comma-separated FDR thresholds for output reporting. Default: 0.05,0.1 |
-| `--suppress_indels`  |   Include this argument to not count indel variants |
-|  `--VCF_gzip`  |          Include this argument if VCFs are gzip-compressed |
-|  `--metadata_write_mode` | Include this argument if only metadata files are needed. In a default run, the program will produce metadata files anyway. Will produce an error if paired with `--metadata_run_mode`. |
-| `--N_probands <>`  | Specify the cohort size in the case of `--metadata_write_mode`. The parameter is needed only for the false diagnosis rate estimates. If set to -1, false diagnosis rate will just not be estimated. Default -1. | 
- | `--metadata_run_mode`  | Include this argument for a metadata-only run. In a default run, a directory with VCFs is specified with the `--i` parameter. In a metadata-only run, `--i` parameter is not specified and the input is given by the `--M` parameter. |
-|  `--force_overwrite`   |  Include to overwrite metadata files if existing output files with the same prefix specified by `--o` are already present. If paired with `--metadata_run_mode`, this parameter has no impact. |
-| `--M <>` | Comma-separated list of identifiers of metadata files. Needed only if `--metadata_run_mode` is enabled |
+| `--suppress_indels`  | Flag to exclude indel variants |
+|  `--VCF_gzip`  | Flag indicating that input VCFs are gzip-compressed |
+|  `--metadata_write_mode` | Flag to output _only_ meta-analysis files (see items 3 and 4 in [Expected Output Files](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence#expected-output-files) section). These files are output by default. Will produce an error if paired with `--metadata_run_mode`. |
+| `--N_probands <>`  | If `--metadata_write_mode` is enabled, this parameter indicates the number of probands and is required for false diagnosis rate estimates. Default: -1 (no false diagnosis rate estimated). | 
+ | `--metadata_run_mode`  | Run meta-analysis mode using the meta-analysis files produced by default or when `--metadata_write_mode` is enabled. If this flag is set, parameter `--i` is ignored, and parameter `--M` must be set (see below). |
+|  `--force_overwrite`   |  Overwrite existing output files if they already exist. This flag has no impact if `--metadata_run_mode` is enabled. |
+| `--M <>` | Comma-separated list of meta-analysis output files. Required if `--metadata_run_mode` is enabled |
 
+:exclamation: We highly recommend imposing variant functionality and MAF constraints, because ramediesDN assumes that a single gene harbors at most one _de novo_ variant. In our implementation, we filter by CADD and SpliceAI scores, but you can change this by [customizing the configuration file](https://github.com/hms-dbmi/RaMeDiES/wiki/Custom-configuration).
 
-## Metadata mode
+## Meta-analysis mode
+
+Sharing individual-level patient variant data is often in violation of patients' consent to research studies and institutional and ethical policies. Sharing summary-level statistics, however, can enable critical meta-analyses with the potential to uncover new disease genes and diagnoses without compromising patient privacy and institutional data security. Our framework exports summary-level statistics including per-cohort variant counts and binned mutational targets, neither of which can be used to recover individual patient data. **We encourage publishing these summary statistics whenever possible.**
+
+### Producing summary statistics 
+By default, summary statistics files are produced when running ramediesDN on a collection of individual VCFs. There is an option for a quicker run to produce these same files and no other output (`--metadata_write_mode`). Suppose you have two datasets that you would like jointly analyze; the first (`dataset1`) was built from exomes with poor indel calling, and the second (`dataset2`) from genomes with high quality SNV/indel calling:  
+
+```
+python ramediesDN.py --metadata_write_mode --variant_annots=C --suppress_indels --i=/full/path/to/preprocessed/VCFs/from/dataset1/ --o=dataset1
+
+python ramediesDN.py --metadata_write_mode --i=/full/path/to/preprocessed/VCFs/from/dataset2/ --o=dataset2
+```
+
+which will output shareable files `dataset1_varcount_sums_DN.txt`, `dataset1_muttargs_list_DN_ID.txt`, `dataset2_varcount_sums_DN.txt` and `dataset2_muttargs_list_DN_ID.txt`. 
+
+:warning: The same score and MAF thresholds (`--CADD_thr`, `--SAI_thr`, `--MAF`) must be applied when producing the summary statistics to be used in a meta-analysis. 
+
+:warning: A single dataset cannot contain both exome and genome data (as the counts for variants in intronic space will only pertain to a subset of the data). 
+
+### Running a meta-analysis
+
+You can jointly analyze summary statistics obtained from these two different datasets with
+
+```
+python ramediesDN.py --metadata_run_mode --N_probands=3000 --M=/path/to/first/dataset1,/path/to/second/dataset2 --o=joint --FDR=0.01,0.05,0.1
+```
+
+## Output file details
+
+1. `{prefix}_out_DN_results.txt` contains per-gene tab-delimited rows with 12 columns: 
+     1. `ind_list`: comma-separated list of input VCFs where a variant in this gene was observed
+     2. `ens_id`: Ensembl gene ID
+     3. `gene_id`: HGNC gene name
+     4. `q_val`: weighted FDR Q-value
+     5. `p_val`: unweighted P-value
+     6. `p_cond`: unweighted P-value conditional on the observation of 1+ variants; these values are expected to be uniformly distributed under the null
+     7. `p_dnv`: probability of observing 1+ _de novos_ in this gene
+     8. `pois_lambda`: expected number of _de novos_ to land in this gene
+     9. `false_diag_rate`: rounded upper-bound of the number of expected false diagnoses associated with this gene
+     10. `s_het_weight`: normalized probability of a gene exclusively associated with dominant disorders in OMIM coming from the same s<sub>het</sub> decile
+     11. `variant_info`: comma-separated values for each variant in this gene: pipe-delimited standard VCF information, variant type, variant functionality score, inheritance (i.e., `DN`), VCF name
+     12. `FDR`: booleans (True, False) indicating whether a gene passes the FDR control at each level specified.
+
+2. `{prefix}_out_variant_count.txt` contains a header indicating variant functionality and MAF thresholds used and four tab-delimited rows with four columns: 
+     - `inheritance`: in this case, always `DN` for _de novo_
+     - `variant_annotation`: a two-letter code specifying the variant type: `CS`= coding SNV, `CI`= coding indel, `IS`= intronic SNV, `II`=intronic indel
+     - `variant_count`: comma-separated list of number of variants of this type and inheritance per proband
+     - `frequency`: the number of samples containing the minimum allowed number of variants of this type and inheritance
+
+3. `{prefix}_out_varcount_sums_DN.txt` contains four tab-delimited rows with four columns: 
+     - `inheritance`: always `DN`
+     - `variant_annotation`: two-letter code specifying variant type (`CS`, `CI`, `IS`, or `II` as above)
+     - `variant_count`: total number of variants of this type and inheritance across the entire cohort
+
+4. `{prefix}_out_muttargs_list_DN_ID.txt` contains per-gene tab-delimited rows with three columns: 
+   * `variant_annotation`: two-letter code specifying variant type (`CS`, `CI`, `IS`, or `II` as above)
+   * `ensembl_id`: Ensembl gene ID 
+   * `muttargs`: comma-separated list of mutational targets computed for each variant of the specified type in the specified gene
+

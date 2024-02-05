@@ -20,7 +20,7 @@ python ramediesCH.py --i=/path/to/processed/variant/input/
 
 ## :cyclone: Expected Output Files
 
-1. `{prefix}_out_CH_result.txt` contains resulting per-gene unadjusted P-values and the Bonferroni correction factor (should be ~16,354, the number of non-overlapping autosomal protein-coding genes) to be used to conservatively adjust P-values.
+1. `{prefix}_out_CH_result.txt` contains resulting per-gene unadjusted P-values, indications for genes that passed the specified FDR thresholds, and the Bonferroni correction factor (should be ~16,354, the number of non-overlapping autosomal protein-coding genes) to be used to conservatively adjust P-values.
 
 2. `{prefix}_out_variant_count.txt` contains per-individual variant count distributions (by inheritance and by variant type) to enable basic outlier-detection quality control.
 
@@ -92,11 +92,17 @@ You can jointly analyze summary statistics obtained from these two different dat
 python ramediesCH.py \
 --metadata_run_mode \
 --N_probands=2000 \
---M=/path/to/first/dataset12,/path/to/second/dataset2/ \
+--M=/path/to/first/dataset1,/path/to/second/dataset2 \
 --o=joint \
 --FDR=0.01,0.05,0.1
 ```
 
 This will produce an output file `joint_out_CH_result.txt` with a ranked list of genes containing compound heterozygous variants across both datasets together.  
+
+> :warning: Parameter `--M` must contain paths to directories *but end with the prefix used for the output files*. The parameter above expects four files in the following locations: 
+>  * `/path/to/first/dataset1_out_mutnum_prod_CH.txt`
+>  * `/path/to/first/dataset1_out_muttargs_CH.txt`
+>  * `/path/to/second/dataset2_out_mutnum_prod_CH.txt`
+>  * `/path/to/second/dataset2_out_muttargs_CH.txt`
 
 ## :cyclone: Output File Details

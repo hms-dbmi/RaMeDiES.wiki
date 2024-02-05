@@ -12,9 +12,9 @@ RamediesDN is an ultra-fast, resource-efficient algorithm for assessing whether 
 python ramediesDN.py --i=/path/to/processed/variant/input/
 ```
 
-:warning: By default, all properly-formatted and processed files within the directory specified by `--i` will be considered. Other file types are ignored. You must remove processed input files from this directory to exclude them. 
-
-:warning: The path specified by `--i` must end in a forward slash `/`.
+> :warning: By default, all properly-formatted and processed files within the directory specified by `--i` will be considered. Other file types are ignored. You must remove processed input files from this directory to exclude them. 
+> 
+> :warning: The path specified by `--i` must end in a forward slash `/`.
 
 ## :cyclone: Expected output files
 1. `{prefix}_out_DN_results.txt` contains resulting per-gene P-values with indications for genes that passed the weighted FDR thresholds specified. The Bonferroni correction factor (should be ~16,354) is also printed and can be used to conservatively adjust P-values and weighted Q-values. 
@@ -75,9 +75,9 @@ python ramediesDN.py \
 
 which will output shareable files `dataset1_varcount_sums_DN.txt`, `dataset1_muttargs_list_DN_ID.txt`, `dataset2_varcount_sums_DN.txt` and `dataset2_muttargs_list_DN_ID.txt`. 
 
-:warning: The same score and MAF thresholds (`--CADD_thr`, `--SAI_thr`, `--MAF`) must be applied when producing the summary statistics to be used in a meta-analysis. 
-
-:warning: A single dataset cannot contain both exome and genome data (as the counts for variants in intronic space will only pertain to a subset of the data). 
+> :warning: The same score and MAF thresholds (`--CADD_thr`, `--SAI_thr`, `--MAF`) must be applied when producing the summary statistics to be used in a meta-analysis. 
+> 
+> :warning: A single dataset cannot contain both exome and genome data (as the counts for variants in intronic space will only pertain to a subset of the data). 
 
 ### :earth_africa: Running a Meta-Analysis
 

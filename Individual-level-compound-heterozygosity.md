@@ -48,3 +48,4 @@ Only one output file, `{prefix}_CH_IND_result.txt` is produced, with a header co
 | `--VCF_gzip` | Flag indicating that input variant files are gzip-compressed | 
 | `--force_overwrite` | Overwrite existing output files if they already exist. This flag has no impact if `--metadata_run_mode` is enabled. | 
 
+:exclamation: We highly recommend imposing variant functionality and MAF constraints, because the expected number of inherited, rare variants per gene (that could contribute to a compound heterozygous configuration) increases with more lenient variant functionality constraints. We filter by CADD and SpliceAI scores in our implementation, but you can change this by [customizing the configuration file](https://github.com/hms-dbmi/RaMeDiES/wiki/Custom-configuration). 

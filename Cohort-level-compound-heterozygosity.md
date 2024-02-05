@@ -1,4 +1,4 @@
-# Cohort-level compound heterozygosity
+# Compound heterozygous variant recurrence
 
 PIC HERE
 
@@ -20,17 +20,17 @@ python ramediesCH.py --i=/path/to/processed/variant/input/
 
 ## :cyclone: Expected Output Files
 
-1. `{prefix}_out_CH_result.txt` contains resulting per-gene unadjusted P-values, indications for genes that passed the specified FDR thresholds, and the Bonferroni correction factor (should be ~16,354, the number of non-overlapping autosomal protein-coding genes) to be used to conservatively adjust P-values.
+1. `{prefix}_CH_result.txt` contains resulting per-gene unadjusted P-values, indications for genes that passed the specified FDR thresholds, and the Bonferroni correction factor (should be ~16,354, the number of non-overlapping autosomal protein-coding genes) to be used to conservatively adjust P-values.
 
-2. `{prefix}_out_variant_count.txt` contains per-individual variant count distributions (by inheritance and by variant type) to enable basic outlier-detection quality control.
+2. `{prefix}_variant_count.txt` contains per-individual variant count distributions (by inheritance and by variant type) to enable basic outlier-detection quality control.
 
-3. `{prefix}_out_mutnum_prod_dist_CH.txt` contains per-individual variant *pair* counts (e.g., coding SNV from mom paired with intronic indel from dad) to enable further outlier-detection quality control. 
+3. `{prefix}_mutnum_prod_dist_CH.txt` contains per-individual variant *pair* counts (e.g., coding SNV from mom paired with intronic indel from dad) to enable further outlier-detection quality control. 
 
 The following two summary statistics output files are created by default and can be used as input for running in [meta-analysis mode](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-compound-heterozygosity#meta-analysis-mode).
 
-4. `{prefix}_out_mutnum_prod_CH.txt` contains per-cohort variant *pair* counts (by variant type) 
+4. `{prefix}_mutnum_prod_CH.txt` contains per-cohort variant *pair* counts (by variant type) 
 
-5. `{prefix}_out_muttargs_CH.txt` contains per-gene sums of mutational targets for all compound heterozygous variants present in the input variant files
+5. `{prefix}_muttargs_CH.txt` contains per-gene sums of mutational targets for all compound heterozygous variants present in the input variant files
 
 Details about each of these output files are listed below in the [Output File Details](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-compound-heterozygosity#output-file-details) section.
 
@@ -100,9 +100,44 @@ python ramediesCH.py \
 This will produce an output file `joint_out_CH_result.txt` with a ranked list of genes containing compound heterozygous variants across both datasets together.  
 
 > :warning: Parameter `--M` must contain paths to directories *but end with the prefix used for the output files*. The parameter above expects four files in the following locations: 
->  * `/path/to/first/dataset1_out_mutnum_prod_CH.txt`
->  * `/path/to/first/dataset1_out_muttargs_CH.txt`
->  * `/path/to/second/dataset2_out_mutnum_prod_CH.txt`
->  * `/path/to/second/dataset2_out_muttargs_CH.txt`
+>  * `/path/to/first/dataset1_mutnum_prod_CH.txt`
+>  * `/path/to/first/dataset1_muttargs_CH.txt`
+>  * `/path/to/second/dataset2_mutnum_prod_CH.txt`
+>  * `/path/to/second/dataset2_muttargs_CH.txt`
 
 ## :cyclone: Output File Details
+
+1. `{prefix}_CH_result.txt` contains a header with the variant types considered, the Bonferroni correction factor, and rows for every gene that contained 1+ compound heterozygous variants in the starting dataset(s) with the following nine tab-delimited columns: 
+   1. `ind_list`: comma-separated list of input filenames where compound heterozygous variants in this gene have been observed
+   2. `ens_id`: Ensembl gene ID
+   3. `gene_id`: HGNC gene name
+   4. `p_val`: uncorrected P-value
+   5. `p_cond`: uncorrected P-value conditional on the observation of 1+ compound heterozygous variant pairs across the cohort; these variants are expected to be uniformly distributed under the null. 
+   6. `p_ch`: probability of observing 1+ compound heterozygous variant pairs in this gene
+   7. `pois_lambda`: expected number of compound heterozygous variant pairs to land in this gene
+   8. `false_diag_rate`: rounded upper bound for the number of expected false diagnoses associated with this gene
+   9. `variant_info`: comma-separated values for each compound heterozygous variant pair in this gene: each entry contains pipe-delimited standard VCF information, variant type (first variant) & variant type (second variant), variant functionality score (first variant) & variant functionality score (second variant), inheritance (first variant) & inheritance (second variant), VCF name 
+   10. `FDR`: 'True' or 'False' indicating whether a gene passed the FDR control at each threshold specified
+
+2. `{prefix}_variant_count.txt` contains a header with the variant types considered and functionality score and MAF thresholds applied, and eight tab-delimited rows with four columns each: 
+   1. `inheritance`: `M` for maternal and `P` for paternal
+   2. `variant_type`: a two-letter code specifying the variant type: `CS` = coding SNV, `CI` = coding indel, `IS` = intronic SNV, `II` = intronic indel
+   3. `variant_count`: comma-separated list of the number of variants of this type and inheritance per proband
+   4. `frequency`: the number of samples containing 1+ variants of this type and inheritance
+
+3. `{prefix}_mutnum_prod_dist_CH.txt` contains sixteen rows with the following four tab-delimited columns each:
+   1. `maternal_variant_type`: two-letter code specifying the type of **maternally**-inherited variant (`CS`, `CI`, `IS`, or `II` as above) 
+   2. `paternal_variant_type`: two-letter code specifying the type of **paternally**-inherited variant (`CS`, `CI`, `IS`, or `II` as above) 
+   3. `variant_count`: comma-separated list of *PRODUCTS* (count of maternally inherited variants of specified type) x (count of paternally inherited variants of specified type) per proband
+   4. `frequency`: the number of samples containing 1+ _compound heterozygous variant pairs_ of this type and inheritance
+
+4. `{prefix}_mutnum_prod_CH.txt` contains sixteen rows with the following three tab-delimited columns each: 
+   1. `maternal_variant_type`: two-letter code specifying the type of **maternally**-inherited variant (`CS`, `CI`, `IS`, or `II` as above) 
+   2. `paternal_variant_type`: two-letter code specifying the type of **paternally**-inherited variant (`CS`, `CI`, `IS`, or `II` as above) 
+   3. `variant_count`: total sum of *PRODUCTS* (count of maternally inherited variants of specified type) x (count of paternally inherited variants of specified type) per proband across the entire cohort
+
+5. `{prefix}_muttargs_CH.txt` contains TEN tab-delimited rows for every gene, each with four columns:
+   1. `variant_type`: FOUR-letter code specifying the type of variant _pair_ (`CSCS`, `CSCI`, `CSIS`, `CSII`, `CICI`, `CIIS`, `CIII`, `ISIS`, `ISII`, and `IIII`)
+   2. `ens_id`: Ensembl gene ID
+   3. `muttargs`: comma-separated list of compound heterozygous mutational targets computed for each variant pair of the specified type in the specified gene
+

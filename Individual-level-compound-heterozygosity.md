@@ -1,5 +1,7 @@
 # Individual-level compound heterozygosity
 
+![github_comphet_ind](https://github.com/hms-dbmi/RaMeDiES/assets/509587/bceaef37-5fd1-454d-98ae-171f75a269e8)
+
 ## :cyclone: About
 
 RamediesCH_IND is an algorithm for individual-level inference of **monogenic** causes of suspected recessive disorders. This model differs from the other two statistical models in the RaMeDiES suite (ramediesDN and ramediesCH) as follows: 

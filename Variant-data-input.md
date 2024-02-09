@@ -13,9 +13,9 @@ The input files for all RaMeDiES tools have **EIGHT** required and **SIX** optio
 | `ref_allele` | reference allele of variant | `A` | 
 | `alt_allele` | alternate allele of variant | `G` | 
 | `consequence` | `,`- or `&`-delimited Ensembl VEP (Variant Effect Predictor) consequences *which must be found* in the `VEP_cons_dict` dictionary in `cfg.py` | `intron_variant,3_prime_UTR_variant` | 
-| `inherited_from` | variant inheritance; must be one of `mom`, `dad`, `neither` or an empty string ` ` (indicating a _de novo_) | `dad` | 
+| `inherited_from` | variant inheritance; must be one of `mom`, `dad`, `neither` or an empty string ` ` (indicating a _de novo_) | `mom` | 
 | `CADD-raw` | CADD v1.6 raw score (i.e., not Phred-scaled) | `1.80659` | 
-| `MAF` | :exclamation: gnomAD popmax minor allele frequency, -1 indicates not present | `-1` | 
+| `MAF` | :exclamation: gnomAD popmax minor allele frequency, -1 indicates not present | `0.00420489` | 
 | `SpliceAI_acceptor-gain-score` | :exclamation: SpliceAI acceptor gain delta score | `0.0` | 
 | `SpliceAI_acceptor-loss-score` | :exclamation: SpliceAI acceptor loss delta score | `0.0` | 
 | `SpliceAI_donor-gain-score` | :exclamation: SpliceAI donor gain delta score | `0.0` | 
@@ -41,19 +41,19 @@ We understand that different institutions store and process variant-level data i
 
 ## :cyclone: Step 1: Extract trio-level variants of interest with BCFtools
 
-:one: Generate a tab-delimited file called `trio_files.txt` with the following THREE whitespace-delimited columns in order: 
+:one: Generate a tab-delimited file called `trio_files.txt` with the following FOUR whitespace-delimited columns in order: 
 
-1. `proband_id`: a *UNIQUE* (per-trio) identifier to be used as the output file prefix; cannot be a substring of any other identifier
-2. `proband_id,maternal_id,paternal_id`: comma-separated list of sample IDs _in this order_ that match (a subset of) sample IDs present in the starting VCF
-3. `/full/path/to/starting/samples.vcf.gz`*: family- or cohort-level _unannotated_ joint-called VCF that has been block-gzipped (using `bgzip` or another implementation) and indexed (using `tabix` or another implementation, such that `/full/path/to/starting/samples.vcf.gz.tbi` also exists)
-4. `/path/to/trio/level/VCFs/proband_id`*: output file DIRECTORY where output files will be written
+   1. `proband_id`: a *UNIQUE* (per-trio) identifier to be used as the output file prefix; cannot be a substring of any other identifier
+   2. `proband_id,maternal_id,paternal_id`: comma-separated list of sample IDs _in this order_ that match (a subset of) sample IDs present in the starting VCF
+   3. `/full/path/to/starting/samples.vcf.gz`: family- or cohort-level joint-called VCF that has been block-gzipped (using `bgzip` or another implementation) and indexed (using `tabix` or another implementation, such that `/full/path/to/starting/samples.vcf.gz.tbi` also exists)
+   4. `/path/to/trio/level/VCFs/proband_id`: output file DIRECTORY where output files will be written
 
-> * Starting input VCF (2) might be the same for all trios in your cohort (for instance, if you have a cohort-level jointly-called file). 
-> * Output directory where all processed files will be stored (4) can also be the same for all trios in your cohort.
+   > * Starting input VCF (2) might be the same for all trios in your cohort (for instance, if you have a cohort-level jointly-called file). 
+   > * Output directory where all processed files will be stored (4) can also be the same for all trios in your cohort.
 
 :two: Set the following variables: 
 
-```bash
+   ```bash
 
 # reference FASTA file used to generate your VCF (needed for normalizing variants before annotation) 
 REF_FASTA=/path/to/reference/file/used/to/generate/input/vcf.fasta  
@@ -93,7 +93,7 @@ FORMAT/DP[2]>$READ_DEPTH && \
 (FORMAT/AD[0:1])/(FORMAT/DP[0])>0.2 && \
 (FORMAT/AD[1:1]=0 || FORMAT/AD[1:1]=".") && \
 (FORMAT/AD[2:1]=0 || FORMAT/AD[2:1]=".")'
-```
+   ```
 
 :three: Run the following. We suggest parallelizing this step. 
 
@@ -168,11 +168,21 @@ We have successfully used *many* annotation tools (and combinations of tools) in
 Suppose you have your three VCF files per trio (from the previous step) that each look something like this: 
 
 ```
-> zless ${OUTDIR}/${trio_id}.hetdad.vcf.gz
-#CHROM POS ID REF ALT QUAL FILTER INFO PROBAND_ID MOM_ID DAD_ID 
-11 
-
+> zless ${OUTDIR}/${trio_id}.hetmom.vcf.gz
+##INFO=<ID=ConsDetail,Number=.,Type=String,Description="Consequence annotations from Ensembl VEP">
+##INFO=<ID=RawScore,Number=A,Type=Float,Description="Raw CADD score">
+##INFO=<ID=PHRED,Number=A,Type=Float,Description="PHRED-like scaled CADD score">
+##INFO=<ID=GeneID,Number=.,Type=String,Description="Ensembl Stable Gene ID">
+##INFO=<ID=GeneName,Number=.,Type=String,Description="HGNC Gene Name">
+##INFO=<ID=MAF,Number=A,Type=Float,Description="Maximum minor allele frequency found across gnomad v2 and v3 populations and TOPMed">
+##INFO=<ID=DenovoMutationRate,Number=A,Type=Float,Description="De novo mutation rate from Roulette v5">
+##INFO=<ID=DenovoQuality,Number=.,Type=String,Description="Low if in a poorly aligned/repetitve region, region with no gnomAD variants; high otherwise">
+##INFO=<ID=SpliceAI_acc_gain,Number=.,Type=String,Description="SpliceAI predicted effect on splicing. Delta score for acceptor gain">
+##INFO=<ID=SpliceAI_acc_loss,Number=.,Type=String,Description="SpliceAI predicted effect on splicing. Delta score for acceptor loss">
+##INFO=<ID=SpliceAI_don_gain,Number=.,Type=String,Description="SpliceAI predicted effect on splicing. Delta score for donor gain">
+##INFO=<ID=SpliceAI_don_loss,Number=.,Type=String,Description="SpliceAI predicted effect on splicing. Delta score for donor loss">
+#CHROM  POS       ID         REF        ALT       QUAL      FILTER    INFO      FORMAT    PROBAND_ID  MOM_ID     DAD_ID
+11      77872333  .          A          G         .         .         ConsDetail=intron_variant,3_prime_UTR_variant;RawScore=1.80659;PHRED=17.78;GeneID=ENSG00000087884;GeneName=AAMDC;MAF=0.00420489;DenovoMutationRate=8.16e-14;DenovoQuality=high;SpliceAI_acc_gain=0.0;SpliceAI_acc_loss=0.0;SpliceAI_don_gain=0.0;SpliceAI_don_loss=0.0   GT:AD:DP 0/1:18,21:39    0/1:30,40:70    0/0:42,0:42
 ```
 
-
-that we generate from jointly-called trios VCFs 
+You can run the following Python script to generate a tab-delimited input file:

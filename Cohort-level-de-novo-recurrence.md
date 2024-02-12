@@ -35,7 +35,7 @@ Print all parameters by running `python ramediesDN.py --help`.
 | -------- | --- |
 |  `-h`, `--help`         |   Show help message and exit |
 |  `--variant_annots <>` | Types of variants considered; `C` for coding, `I` for intronic. Default: `CI` |
-| `--i <>`                |  Input directory containing VCFs. Must end with a forward slash `/`. |
+| `--i <>`                |  Input directory containing [preprocessed variant files](https://github.com/hms-dbmi/RaMeDiES/wiki/Variant-data-input). Must end with a forward slash `/`. |
 | `--o <>` | Prefix for the output files. Default: `DN_result` | 
 |  `--no_qual_track`  |     Do not output the quality control column; use this if the input variant files have already been QCed. |
 |  `--CADD_thr <>` |  :exclamation: Minimal CADD (non-Phred-scaled) score allowed for coding variants. Default: 0.5 |

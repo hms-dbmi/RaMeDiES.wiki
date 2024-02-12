@@ -3,7 +3,6 @@
 Here you will find details about 
 
 * [Preparing your input variant data](https://github.com/hms-dbmi/RaMeDiES/wiki/Variant-data-input)
-* [Custom variant configuration](https://github.com/hms-dbmi/RaMeDiES/wiki/Custom-configuration)
 
 as well as how to run our three statistical models
 
@@ -19,8 +18,8 @@ Our statistical models operate at the level of mutational targets, [enabling cro
 
 ## Citation
 
-> SN Kobren*, MA Moldovan*, R Reimers, D Traviglia, X Li, D Barnum, A Veit, J Willett, R Sherwood, J Krier, IS Kohane, Undiagnosed Diseases Network, SR Sunyaev (2024). "Joint, multifaceted genomic analysis enables diagnosis of diverse, ultra-rare monogenic presentations." _arXiv._ doi:[XXX](https://www.google.com/).
+> SN Kobren*, MA Moldovan*, R Reimers, D Traviglia, X Li, D Barnum, A Veit, J Willett, M Berselli, W Ronchetti, R Sherwood, J Krier, IS Kohane, Undiagnosed Diseases Network, SR Sunyaev (2024). "Joint, multifaceted genomic analysis enables diagnosis of diverse, ultra-rare monogenic presentations." _arXiv._ doi:[XXX](https://www.google.com/).
 
 ## Contact
 
-Please message Mikhail Moldovan or Shilpa Kobren at {first name}_{last name} at hms.harvard.edu if you have questions or are interested in contributing to a meta-analysis! 
+Please message Shilpa Kobren or Mikhail Moldovan at {first name}_{last name} at hms.harvard.edu if you have questions or are interested in contributing to a meta-analysis! 

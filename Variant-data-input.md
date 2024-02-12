@@ -173,8 +173,9 @@ We have successfully used *many* annotation tools (and combinations of tools) in
 
 Suppose you have your three VCF files per trio (from the previous step) that each look something like this: 
 
+`> zless ${OUTDIR}/${trio_id}.hetmom.vcf.gz`
+
 ```
-> zless ${OUTDIR}/${trio_id}.hetmom.vcf.gz
 ##INFO=<ID=ConsDetail,Number=.,Type=String,Description="Consequence annotations from Ensembl VEP">
 ##INFO=<ID=RawScore,Number=A,Type=Float,Description="Raw CADD score">
 ##INFO=<ID=PHRED,Number=A,Type=Float,Description="PHRED-like scaled CADD score">
@@ -191,4 +192,21 @@ Suppose you have your three VCF files per trio (from the previous step) that eac
 11      77872333  .          A          G         .         .         ConsDetail=intron_variant,3_prime_UTR_variant;RawScore=1.80659;PHRED=17.78;GeneID=ENSG00000087884;GeneName=AAMDC;MAF=0.00420489;DenovoMutationRate=8.16e-14;DenovoQuality=high;SpliceAI_acc_gain=0.0;SpliceAI_acc_loss=0.0;SpliceAI_don_gain=0.0;SpliceAI_don_loss=0.0   GT:AD:DP 0/1:18,21:39    0/1:30,40:70    0/0:42,0:42
 ```
 
-You can run the following Python script to generate a tab-delimited input file:
+You can run the following bash script to generate a tab-delimited input file:
+
+```bash
+OUTFILE=${OUTDIR}/${trio_id}.processed_variants.tsv
+HETMOM=${OUTDIR}/${trio_id}.hetmom.vcf.gz
+HETDAD=${OUTDIR}/${trio_id}.hetdad.vcf.gz
+DENOVO=${OUTDIR}/${trio_id}.denovo.vcf.gz
+
+echo -e "ensembl_gene_id\tchromosome\t1-indexed_location\tref_allele\talt_allele\tconsequence\tinherited_from\tCADD-raw\tMAF\tSpliceAI_acceptor-gain-score\tSpliceAI_acceptor-loss-score\tSpliceAI_donor-gain-score\tSpliceAI_donor-loss-score\tDenovoMutationRate" > ${OUTFILE}
+
+bcftools query -f '%INFO/GeneID\t%CHROM\t%POS\t%REF\t%ALT\t%INFO/ConsDetail\tmom\t%INFO/RawScore\t%INFO/MAF\t%INFO/SpliceAI_acc_gain\t%INFO/SpliceAI_acc_loss\t%INFO/SpliceAI_don_gain\t%INFO/SpliceAI_don_loss\t%INFO/DenovoMutationRate,%INFO/DenovoQuality' ${HETMOM} >> ${OUTFILE}
+
+bcftools query -f '%INFO/GeneID\t%CHROM\t%POS\t%REF\t%ALT\t%INFO/ConsDetail\tdad\t%INFO/RawScore\t%INFO/MAF\t%INFO/SpliceAI_acc_gain\t%INFO/SpliceAI_acc_loss\t%INFO/SpliceAI_don_gain\t%INFO/SpliceAI_don_loss\t%INFO/DenovoMutationRate,%INFO/DenovoQuality' ${HETDAD} >> ${OUTFILE}
+
+bcftools query -f '%INFO/GeneID\t%CHROM\t%POS\t%REF\t%ALT\t%INFO/ConsDetail\t\t%INFO/RawScore\t%INFO/MAF\t%INFO/SpliceAI_acc_gain\t%INFO/SpliceAI_acc_loss\t%INFO/SpliceAI_don_gain\t%INFO/SpliceAI_don_loss\t%INFO/DenovoMutationRate,%INFO/DenovoQuality' ${DENOVO} >> ${OUTFILE}
+
+bgzip --force ${OUTFILE}
+```

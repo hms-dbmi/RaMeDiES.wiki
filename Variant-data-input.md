@@ -41,7 +41,13 @@ We understand that different institutions store and process variant-level data i
 
 ## :cyclone: Step 1: Extract trio-level variants of interest with BCFtools
 
-:one: Generate a tab-delimited file called `trio_files.txt` with the following FOUR whitespace-delimited columns in order: 
+### :zero: Generate a single VCF file containing genotypes for (at minimum) the proband, mother, and father. 
+
+We suggest jointly-calling your SNV/indel variants across family members in order to fill in homozygous reference (i.e., `0/0`) genotypes indicating where a variant is *not* present in a family member. There is a [GATK implementation for joint-calling](https://gatk.broadinstitute.org/hc/en-us/articles/360037053272-CombineGVCFs). We jointly called all variants across the entire UDN cohort using [Sentieon tools](https://support.sentieon.com/appnotes/distributed_mode/#distributing-gvcftyper-for-large-cohort-joint-calling). 
+
+If you have three separate VCFs, you can merge them into a single multi-sample VCF using [bcftools merge](https://samtools.github.io/bcftools/bcftools.html#merge).
+
+### :one: Generate a tab-delimited file called `trio_files.txt` with the following FOUR whitespace-delimited columns in order: 
 
    1. `proband_id`: a *UNIQUE* (per-trio) identifier to be used as the output file prefix; cannot be a substring of any other identifier
    2. `proband_id,maternal_id,paternal_id`: comma-separated list of sample IDs _in this order_ that match (a subset of) sample IDs present in the starting VCF
@@ -51,7 +57,7 @@ We understand that different institutions store and process variant-level data i
    > * Starting input VCF (3) might be the same for all trios in your cohort (for instance, if you have a cohort-level jointly-called file). 
    > * Output directory where all processed files will be stored (4) can also be the same for all trios in your cohort.
 
-:two: Set the following variables: 
+### :two: Set the following variables: 
 
    ```bash
 
@@ -95,7 +101,7 @@ FORMAT/DP[2]>$READ_DEPTH && \
 (FORMAT/AD[2:1]=0 || FORMAT/AD[2:1]=".")'
    ```
 
-:three: Run the following. We suggest parallelizing this step. 
+### :three: Run the following. We suggest parallelizing this step. 
 
 ```bash
 

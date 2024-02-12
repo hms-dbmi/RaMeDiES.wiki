@@ -50,7 +50,7 @@ Print all parameters by running `python ramediesDN.py --help`.
 |  `--force_overwrite`   |  Overwrite existing output files with the same name. This flag has no impact if `--metadata_run_mode` is enabled. |
 | `--M <>` | Comma-separated list of meta-analysis output files. Required if `--metadata_run_mode` is enabled |
 
-:exclamation: We highly recommend imposing variant functionality and MAF constraints, because ramediesDN assumes that a single gene harbors at most one _de novo_ variant. In our implementation, we filter by CADD and SpliceAI scores, but you can change this by [customizing the configuration file](https://github.com/hms-dbmi/RaMeDiES/wiki/Custom-configuration).
+:exclamation: We highly recommend imposing variant functionality and MAF constraints, because ramediesDN assumes that a single gene harbors at most one _de novo_ variant (of interest). 
 
 ## :cyclone: Meta-Analysis Mode
 

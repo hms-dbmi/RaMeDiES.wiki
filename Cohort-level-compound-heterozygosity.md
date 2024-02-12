@@ -69,12 +69,12 @@ python ramediesCH.py \
 --metadata_write_mode \
 --variant_annots=C \
 --suppress_indels \
---i=/full/path/to/preprocessed/VCFs/from/dataset1/ \
+--i=/full/path/to/preprocessed/variant/files/from/dataset1/ \
 --o=dataset1
 
 python ramediesCH.py \
 --metadata_write_mode \
---i=/full/path/to/preprocessed/VCFs/from/dataset2/ \
+--i=/full/path/to/preprocessed/variant/files/from/dataset2/ \
 --o=dataset2
 ```
 
@@ -116,7 +116,7 @@ This will produce an output file `joint_out_CH_result.txt` with a ranked list of
    6. `p_ch`: probability of observing 1+ compound heterozygous variant pairs in this gene
    7. `pois_lambda`: expected number of compound heterozygous variant pairs to land in this gene
    8. `false_diag_rate`: rounded upper bound for the number of expected false diagnoses associated with this gene
-   9. `variant_info`: comma-separated values for each compound heterozygous variant pair in this gene: each entry contains pipe-delimited standard VCF information, variant type (first variant) & variant type (second variant), variant functionality score (first variant) & variant functionality score (second variant), inheritance (first variant) & inheritance (second variant), VCF name 
+   9. `variant_info`: comma-separated values for each compound heterozygous variant pair in this gene: each entry contains pipe-delimited variant location (chromosome, position, reference allele, alternate allele), first variant type (CS, CI, IS, II) & second variant type (CS, CI, IS, II), variant functionality score (first variant) & variant functionality score (second variant), inheritance (first variant) & inheritance (second variant), input file name
    10. `FDR`: 'True' or 'False' indicating whether a gene passed the FDR control at each threshold specified
 
 2. `{prefix}_variant_count.txt` contains a header with the variant types considered and functionality score and MAF thresholds applied, and eight tab-delimited rows with four columns each: 

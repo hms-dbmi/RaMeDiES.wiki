@@ -42,7 +42,7 @@ Print all parameters by running `python ramediesCH.py --help`.
 | --- | --- | 
 | `-h`, `--help` | Show help message and exit | 
 | `--variant_annots` <> | Types of variants considered; `C` for coding, `I` for intronic. Default: `CI` | 
-| `--i` <> | Input directory containing preprocessed VCFs. Must end with a forward slash `/`. |
+| `--i` <> | Input directory containing [preprocessed variant files](https://github.com/hms-dbmi/RaMeDiES/wiki/Variant-data-input). Must end with a forward slash `/`. |
 | `--o` <> | Prefix for the output files. Default: `out` |
 | `--no_qual_track` | Do not use the Roulette-derived quality control column for filtering. This flag should be used only if the input variant files have already been QCed and contain highly-confident variants. | 
 | `--CADD_thr <>` | :exclamation: Minimal CADD (non-Phred-scaled) score allowed for coding variants. Default: 1.5 | 

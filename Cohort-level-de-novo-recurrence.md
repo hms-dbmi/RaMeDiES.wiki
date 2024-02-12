@@ -105,7 +105,18 @@ python ramediesDN.py \
      8. `pois_lambda`: expected number of _de novo_ mutations to land in this gene
      9. `false_diag_rate`: rounded upper bound on the number of expected false diagnoses associated with this gene
      10. `s_het_weight`: normalized probability of a gene exclusively associated with dominant disorders in OMIM coming from the same s<sub>het</sub> decile
-     11. `variant_info`: comma-separated values for each observed _de novo_ mutation in this gene: pipe-delimited variant location (chromosome, position, reference allele, alternate allele), variant type (CS, CI, IS, II), variant functionality score, inheritance (i.e., `DN`), input file name(s)
+     11. `variant_info`: comma-separated values for each observed _de novo_ mutation in this gene. Each value contains the following pipe-delimited information: 
+   9. `variant_info`: comma-separated values for each compound heterozygous variant pair in this gene. Each value contains the following pipe-limited information: 
+      1. variant chromosome
+      2. variant position on chromosome
+      3. variant reference allele
+      4. variant alternate allele
+      5. two-letter code specifying the variant type (`CS` = coding SNV, `CI` = coding indel, `IS` = intronic SNV, `II` = intronic indel)
+      6. variant functionality score
+      7. variant inheritance (i.e., `DN`)
+      8. input variant file name
+
+: pipe-delimited variant location (chromosome, position, reference allele, alternate allele), variant type (CS, CI, IS, II), variant functionality score, inheritance (i.e., `DN`), input file name(s)
      12. `FDR`: booleans (True, False) indicating whether a gene passes the FDR control at each level specified.
 
 2. `{prefix}_out_variant_count.txt` contains a header indicating variant functionality and MAF thresholds used and four tab-delimited rows with four columns: 

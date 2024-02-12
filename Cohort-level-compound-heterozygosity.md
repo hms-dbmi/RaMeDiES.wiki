@@ -112,11 +112,19 @@ This will produce an output file `joint_out_CH_result.txt` with a ranked list of
    2. `ens_id`: Ensembl gene ID
    3. `gene_id`: HGNC gene name
    4. `p_val`: uncorrected P-value
-   5. `p_cond`: uncorrected P-value conditional on the observation of 1+ compound heterozygous variant pairs across the cohort; these variants are expected to be uniformly distributed under the null. 
+   5. `p_cond`: uncorrected P-value conditional on the observation of 1+ compound heterozygous variant pairs in this gene across the cohort. These p-values are expected to be uniformly distributed under the null. 
    6. `p_ch`: probability of observing 1+ compound heterozygous variant pairs in this gene
    7. `pois_lambda`: expected number of compound heterozygous variant pairs to land in this gene
    8. `false_diag_rate`: rounded upper bound for the number of expected false diagnoses associated with this gene
-   9. `variant_info`: comma-separated values for each compound heterozygous variant pair in this gene: each entry contains pipe-delimited variant location (chromosome, position, reference allele, alternate allele), first variant type (CS, CI, IS, II) & second variant type (CS, CI, IS, II), variant functionality score (first variant) & variant functionality score (second variant), inheritance (first variant) & inheritance (second variant), input file name
+   9. `variant_info`: comma-separated values for each compound heterozygous variant pair in this gene. Each value contains the following pipe-limited information: 
+      1. variant chromosome
+      2. variant position on chromosome
+      3. variant reference allele
+      4. variant alternate allele
+      5. two-letter code specifying the _first_ variant type (`CS` = coding SNV, `CI` = coding indel, `IS` = intronic SNV, `II` = intronic indel) & two-letter code specifying the _second_ variant type
+      6. _first_ variant functionality score & _second_ variant functionality score
+      7. _first_ variant inheritance & _second_ variant inheritance
+      8. input variant file name
    10. `FDR`: 'True' or 'False' indicating whether a gene passed the FDR control at each threshold specified
 
 2. `{prefix}_variant_count.txt` contains a header with the variant types considered and functionality score and MAF thresholds applied, and eight tab-delimited rows with four columns each: 
@@ -136,8 +144,8 @@ This will produce an output file `joint_out_CH_result.txt` with a ranked list of
    2. `paternal_variant_type`: two-letter code specifying the type of **paternally**-inherited variant (`CS`, `CI`, `IS`, or `II` as above) 
    3. `variant_count`: total sum of *PRODUCTS* (count of maternally inherited variants of specified type) x (count of paternally inherited variants of specified type) per proband across the entire cohort
 
-5. `{prefix}_muttargs_CH.txt` contains TEN tab-delimited rows for every gene, each with four columns:
-   1. `variant_type`: FOUR-letter code specifying the type of variant _pair_ (`CSCS`, `CSCI`, `CSIS`, `CSII`, `CICI`, `CIIS`, `CIII`, `ISIS`, `ISII`, and `IIII`)
+5. `{prefix}_muttargs_CH.txt` contains sixteen tab-delimited rows for every gene, each with three columns:
+   1. `variant_type`: FOUR-letter code specifying the type of variant _pair_ (`CSCS`, `CSCI`, `CSIS`, `CSII`, `CICS`, `CICI`, `CIIS`, `CIII`, `ISCS`, `ISCI`, `ISIS`, `ISII`, `IICS`, `IICI`, `IIIS`, and `IIII`)
    2. `ens_id`: Ensembl gene ID
    3. `muttargs`: comma-separated list of compound heterozygous mutational targets computed for each variant pair of the specified type in the specified gene
 

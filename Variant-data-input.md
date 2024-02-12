@@ -45,7 +45,7 @@ We understand that different institutions store and process variant-level data i
 
 We suggest jointly-calling your SNV/indel variants across family members in order to fill in homozygous reference (i.e., `0/0`) genotypes indicating where a variant is *not* present in a family member. There is a [GATK implementation for joint-calling](https://gatk.broadinstitute.org/hc/en-us/articles/360037053272-CombineGVCFs). We jointly called all variants across the entire UDN cohort using [Sentieon tools](https://support.sentieon.com/appnotes/distributed_mode/#distributing-gvcftyper-for-large-cohort-joint-calling). 
 
-If you have three separate VCFs, you can merge them into a single multi-sample VCF using [bcftools merge](https://samtools.github.io/bcftools/bcftools.html#merge).
+If you have three separate VCFs, you can merge them into a single multi-sample VCF using [bcftools merge](https://samtools.github.io/bcftools/bcftools.html#merge), but variants that are truly not present in a family member or that simply weren't called due to quality and coverage issues will be indistinguishable and represented as `./.`.
 
 ### :one: Generate a tab-delimited file called `trio_files.txt` with the following FOUR whitespace-delimited columns in order: 
 

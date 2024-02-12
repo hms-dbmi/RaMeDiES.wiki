@@ -40,9 +40,9 @@ Only one output file, `{prefix}_CH_IND_result.txt` is produced, with a header co
 | --- | --- | 
 | `-h`, `--help` | Show help message and exit | 
 | `--variant_annots` <> | Types of variants considered; `C` for coding, `I` for intronic. Default: `CI` | 
-| `--i` <> | Input directory containing preprocessed VCFs. Must end with a forward slash `/`. |
+| `--i` <> | Input directory containing [preprocessed variant files](https://github.com/hms-dbmi/RaMeDiES/wiki/Variant-data-input). Must end with a forward slash `/`. |
 | `--o` <> | Prefix for the output files. Default: `out` |
-| `--no_qual_track` | Do not output the quality control column; use this if the input variant files have already been QCed. | 
+| `--no_qual_track` | Do not use the Roulette-derived quality control column for filtering. This flag should be used only if the input variant files have already been QCed and contain highly-confident variants. |
 | `--CADD_thr <>` | :exclamation: Minimal CADD (non-Phred-scaled) score allowed for coding variants. Default: 1.5 | 
 | `--SAI_thr <>` | :exclamation: Minimal SpliceAI score allowed for intronic variants. Default: 0.15 | 
 | `--MAF <>` | :exclamation: Maximal MAF (minor allele frequency) allowed for all variants. A "MAF" column must be present in the preprocessed variant files. Default: -1 (no filter) | 

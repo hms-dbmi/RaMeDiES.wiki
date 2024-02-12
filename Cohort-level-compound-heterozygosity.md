@@ -118,9 +118,9 @@ This will produce an output file `joint_out_CH_result.txt` with a ranked list of
    8. `false_diag_rate`: rounded upper bound for the number of expected false diagnoses associated with this gene
    9. `variant_info`: comma-separated values for each compound heterozygous variant pair in this gene. Each value contains the following pipe-limited information: 
       1. variant chromosome
-      2. variant position on chromosome
-      3. variant reference allele
-      4. variant alternate allele
+      2. _first_ variant position on chromosome & _second_ variant position on chromosome
+      3. _first_ variant reference allele & _second_ variant alternate allele
+      4. _first_ variant alternate allele & _second_ variant alternate allele
       5. two-letter code specifying the _first_ variant type (`CS` = coding SNV, `CI` = coding indel, `IS` = intronic SNV, `II` = intronic indel) & two-letter code specifying the _second_ variant type
       6. _first_ variant functionality score & _second_ variant functionality score
       7. _first_ variant inheritance & _second_ variant inheritance

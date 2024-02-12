@@ -48,7 +48,7 @@ We understand that different institutions store and process variant-level data i
    3. `/full/path/to/starting/samples.vcf.gz`: family- or cohort-level joint-called VCF that has been block-gzipped (using `bgzip` or another implementation) and indexed (using `tabix` or another implementation, such that `/full/path/to/starting/samples.vcf.gz.tbi` also exists)
    4. `/path/to/trio/level/VCFs/proband_id`: output file DIRECTORY where output files will be written
 
-   > * Starting input VCF (2) might be the same for all trios in your cohort (for instance, if you have a cohort-level jointly-called file). 
+   > * Starting input VCF (3) might be the same for all trios in your cohort (for instance, if you have a cohort-level jointly-called file). 
    > * Output directory where all processed files will be stored (4) can also be the same for all trios in your cohort.
 
 :two: Set the following variables: 

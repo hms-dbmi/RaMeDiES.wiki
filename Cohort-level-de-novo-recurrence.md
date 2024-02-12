@@ -23,7 +23,7 @@ python ramediesDN.py --i=/path/to/processed/variant/input/
 The following two summary statistics output files are created by default and can be used as input for running in [meta-analysis mode](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence#metadata-mode). 
 
 3. `{prefix}_out_varcount_sums_DN.txt` contains per-cohort variant counts.
-4. `{prefix}_out_muttargs_list_DN_ID.txt` contains per-gene mutational targets for all variants present in the input VCF list.
+4. `{prefix}_out_muttargs_list_DN_ID.txt` contains per-gene mutational targets for all variants present across the input variant files list.
 
 Details about each of these output files are listed below in the [Output File Details](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence#output-file-details) section.
 
@@ -57,19 +57,19 @@ Print all parameters by running `python ramediesDN.py --help`.
 Sharing individual-level patient variant data is often in violation of patients' consent to research studies and institutional and ethical policies. Sharing summary-level statistics, however, can enable critical meta-analyses with the potential to uncover new disease genes and diagnoses without compromising patient privacy and institutional data security. Our framework exports summary-level statistics including per-cohort variant counts and binned mutational targets, neither of which can be used to recover individual patient data. **We encourage publishing these summary statistics whenever possible.**
 
 ### :earth_asia: Producing Summary Statistics 
-By default, summary statistics files are produced when running ramediesDN on a collection of individual VCFs. There is an option for a quicker run to produce these same files and no other output (`--metadata_write_mode`). Suppose you have two datasets that you would like jointly analyze; the first (`dataset1`) was built from exomes with poor indel calling, and the second (`dataset2`) from genomes with high quality SNV/indel calling:  
+By default, summary statistics files are produced when running ramediesDN on a collection of [preprocessed input variant files](https://github.com/hms-dbmi/RaMeDiES/wiki/Variant-data-input). There is an option for a quicker run to produce these same files and no other output (`--metadata_write_mode`). Suppose you have two datasets that you would like jointly analyze; the first (`dataset1`) was built from exomes with poor indel calling, and the second (`dataset2`) from genomes with high quality SNV/indel calling:  
 
 ```bash
 python ramediesDN.py \
 --metadata_write_mode \
 --variant_annots=C \
 --suppress_indels \
---i=/full/path/to/preprocessed/VCFs/from/dataset1/ \
+--i=/full/path/to/preprocessed/variant/files/from/dataset1/ \
 --o=dataset1
 
 python ramediesDN.py \
 --metadata_write_mode \
---i=/full/path/to/preprocessed/VCFs/from/dataset2/ \
+--i=/full/path/to/preprocessed/variant/files/from/dataset2/ \
 --o=dataset2
 ```
 
@@ -95,7 +95,7 @@ python ramediesDN.py \
 ## :cyclone: Output File Details
 
 1. `{prefix}_out_DN_results.txt` contains per-gene tab-delimited rows with 12 columns: 
-     1. `ind_list`: comma-separated list of input VCFs where a variant in this gene was observed
+     1. `ind_list`: comma-separated list of input files where a variant in this gene was observed
      2. `ens_id`: Ensembl gene ID
      3. `gene_id`: HGNC gene name
      4. `q_val`: weighted FDR Q-value (i.e., result of step 3 in graphic above)
@@ -105,7 +105,7 @@ python ramediesDN.py \
      8. `pois_lambda`: expected number of _de novo_ mutations to land in this gene
      9. `false_diag_rate`: rounded upper bound on the number of expected false diagnoses associated with this gene
      10. `s_het_weight`: normalized probability of a gene exclusively associated with dominant disorders in OMIM coming from the same s<sub>het</sub> decile
-     11. `variant_info`: comma-separated values for each observed _de novo_ mutation in this gene: pipe-delimited standard VCF information, variant type, variant functionality score, inheritance (i.e., `DN`), file name
+     11. `variant_info`: comma-separated values for each observed _de novo_ mutation in this gene: pipe-delimited variant location (chromosome, position, reference allele, alternate allele), variant type (CS, CI, IS, II), variant functionality score, inheritance (i.e., `DN`), input file name(s)
      12. `FDR`: booleans (True, False) indicating whether a gene passes the FDR control at each level specified.
 
 2. `{prefix}_out_variant_count.txt` contains a header indicating variant functionality and MAF thresholds used and four tab-delimited rows with four columns: 

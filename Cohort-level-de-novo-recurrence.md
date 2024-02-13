@@ -1,6 +1,6 @@
 # _De novo_ recurrence
 
-<img src="https://github.com/hms-dbmi/RaMeDiES/assets/509587/d4f64e0d-6404-4f99-a3e6-4fb655559ffa" alt="ramedies_denovo_schematic" width="75%" />
+<img src="https://github.com/hms-dbmi/RaMeDiES/assets/509587/d4f64e0d-6404-4f99-a3e6-4fb655559ffa" alt="ramedies_denovo_schematic" />
 
 ## :cyclone: About
 

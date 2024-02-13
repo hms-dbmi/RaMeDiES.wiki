@@ -1,6 +1,7 @@
 # Compound heterozygous variant recurrence
 
-PIC HERE
+![github_comphet](https://github.com/hms-dbmi/RaMeDiES/assets/509587/82f4cea2-16f3-4a4f-8a8e-79982c631ee3)
+
 
 ## :cyclone: About
 

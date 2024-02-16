@@ -16,7 +16,7 @@ RamediesCH_IND is an algorithm for individual-level inference of **monogenic** c
 python ramediesCH_IND.py --i=/path/to/processed/variant/input/
 ```
 
-> :warning: Processed input variant files *must include* the inheritance column with `maternal` or `paternal` specified per variant. 
+> :warning: Processed input variant files *must include* the inheritance column with `mom` or `dad` specified per variant. 
 > 
 > :warning: By default, all properly-formatted and processed files within the directory specified by `--i` will be considered. **You MUST REMOVE processed input files from this directory that correspond to individuals from families with genetic evidence of consanguinity.** 
 > 

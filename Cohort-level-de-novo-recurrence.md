@@ -9,21 +9,19 @@ RamediesDN is an ultra-fast, resource-efficient algorithm for assessing whether 
 ## :cyclone: Quick Run
 
 ```bash
-python ramediesDN.py --i=/path/to/processed/variant/input/
+python ramediesDN.py --i=/full/path/to/github/repo/RaMeDiES/test --o=test
 ```
 
 > :warning: By default, all properly-formatted and processed files within the directory specified by `--i` will be considered. Other file types are ignored. You must remove processed input files from this directory to exclude them. 
-> 
-> :warning: The path specified by `--i` must end in a forward slash `/`.
 
 ## :cyclone: Expected output files
-1. `{prefix}_out_DN_results.txt` contains resulting per-gene P-values with indications for genes that passed the weighted FDR thresholds specified. The Bonferroni correction factor (should be ~16,354) is also printed and can be used to conservatively adjust P-values and weighted Q-values. 
-2. `{prefix}_out_variant_count.txt` contains per-individual variant count distributions to enable basic quality control.
+1. `{prefix}_denovo_cohort_recurrence.txt` contains resulting per-gene P-values with indications for genes that passed the weighted FDR thresholds specified. The Bonferroni correction factor (should be ~16,354) is printed to screen and can be used to conservatively adjust P-values and weighted Q-values present in this file. 
+2. `{prefix}_denovo_variant_distribution.txt` contains the distribution of per-individual total de novo mutation counts by variant type (to enable basic quality control).
 
 The following two summary statistics output files are created by default and can be used as input for running in [meta-analysis mode](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence#metadata-mode). 
 
-3. `{prefix}_out_varcount_sums_DN.txt` contains per-cohort variant counts.
-4. `{prefix}_out_muttargs_list_DN_ID.txt` contains per-gene mutational targets for all variants present across the input variant files list.
+3. `{prefix}_denovo_variant_counts.txt` contains total numbers (across the cohort) of de novo mutations by variant type. 
+4. `{prefix}_denovo_mutational_targets.txt` contains per-gene mutational targets for all de novo mutations present across processed input variant files.
 
 Details about each of these output files are listed below in the [Output File Details](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence#output-file-details) section.
 
@@ -43,7 +41,6 @@ Print all parameters by running `python ramediesDN.py --help`.
 | `--MAF <>` | :exclamation: Maximal MAF (minor allele frequency) allowed for all variants. The "MAF" parameter must be specified. Default: -1 (no filter) |
 | `--FDR <>` | Comma-separated FDR thresholds for output reporting. Default: 0.05,0.1 |
 | `--suppress_indels`  | Flag to exclude indel variants |
-|  `--VCF_gzip`  | Flag indicating that input variant files are gzip-compressed |
 |  `--metadata_write_mode` | Flag to output _only_ meta-analysis files (see items 3 and 4 in [Expected Output Files](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence#expected-output-files) section). Will produce an error if paired with `--metadata_run_mode`. |
 | `--N_probands <>`  | If `--metadata_write_mode` is enabled, this parameter indicates the number of probands and is required for false diagnosis rate estimates. Default: -1 (no false diagnosis rate estimated). | 
  | `--metadata_run_mode`  | Run a meta-analysis on previously-computed `{prefix}_out_varcount_sums_DN.txt` and `{prefix}_out_muttargs_list_DN_ID.txt` files. If this flag is set, parameter `--i` is ignored, and parameter `--M` must be set (see below). |
@@ -73,9 +70,9 @@ python ramediesDN.py \
 --o=dataset2
 ```
 
-which will output shareable files `dataset1_varcount_sums_DN.txt`, `dataset1_muttargs_list_DN_ID.txt`, `dataset2_varcount_sums_DN.txt` and `dataset2_muttargs_list_DN_ID.txt`. 
+which will output shareable files `dataset1_denovo_variant_counts.txt`, `dataset1_denovo_mutational_targets.txt`, `dataset2_denovo_variant_counts.txt` and `dataset2_denovo_mutational_targets.txt`. 
 
-> :warning: The same score and MAF thresholds (`--CADD_thr`, `--SAI_thr`, `--MAF`) must be applied when producing the summary statistics to be used in a meta-analysis. 
+> :warning: The same score and MAF thresholds (`--CADD_thr`, `--SAI_thr`, `--MAF`) must be applied when producing the summary statistics to be used in a meta-analysis. These values are **listed** in the output files but not automatically checked for concordance.
 > 
 > :warning: A single dataset cannot contain both exome and genome data (as the counts for variants in intronic space will only pertain to a subset of the data). 
 
@@ -94,44 +91,41 @@ python ramediesDN.py \
 
 ## :cyclone: Output File Details
 
-1. `{prefix}_out_DN_results.txt` contains per-gene tab-delimited rows with 12 columns: 
-     1. `ind_list`: comma-separated list of input files where a variant in this gene was observed
-     2. `ens_id`: Ensembl gene ID
-     3. `gene_id`: HGNC gene name
-     4. `q_val`: weighted FDR Q-value (i.e., result of step 3 in graphic above)
-     5. `p_val`: unweighted P-value (i.e., result of step 2 in graphic above)
-     6. `p_cond`: unweighted P-value conditional on the observation of 1+ variants; these values are expected to be uniformly distributed under the null
-     7. `p_dnv`: probability of observing 1+ _de novo_ mutations in this gene
-     8. `pois_lambda`: expected number of _de novo_ mutations to land in this gene
-     9. `false_diag_rate`: rounded upper bound on the number of expected false diagnoses associated with this gene
+1. `{prefix}_denovo_cohort_recurrence.txt` contains per-gene tab-delimited rows with 12 columns: 
+     1. `file_names`: comma-separated list of input files where a variant in this gene was observed
+     2. `ensembl_gene_id`: Ensembl gene ID
+     3. `gene_name`: HGNC gene name
+     4. `Q_val`: weighted FDR Q-value (i.e., result of step 3 in graphic above)
+     5. `P_val`: unweighted P-value (i.e., result of step 2 in graphic above)
+     6. `P_cond`: unweighted P-value conditional on the observation of 1+ variants; these values are expected to be uniformly distributed under the null
+     7. `P_dnv`: probability of observing 1+ _de novo_ mutations in this gene
+     8. `poisson_lambda`: expected number of _de novo_ mutations to land in this gene
+     9. `false_diagnosis_rate`: rounded upper bound on the number of expected false diagnoses associated with this gene
      10. `s_het_weight`: normalized probability of a gene exclusively associated with dominant disorders in OMIM coming from the same s<sub>het</sub> decile
-     11. `variant_info`: comma-separated values for each observed _de novo_ mutation in this gene. Each value contains the following pipe-delimited information: 
-   9. `variant_info`: comma-separated values for each compound heterozygous variant pair in this gene. Each value contains the following pipe-limited information: 
-      1. variant chromosome
-      2. variant position on chromosome
-      3. variant reference allele
-      4. variant alternate allele
-      5. two-letter code specifying the variant type (`CS` = coding SNV, `CI` = coding indel, `IS` = intronic SNV, `II` = intronic indel)
-      6. variant functionality score
-      7. variant inheritance (i.e., `DN`)
-      8. input variant file name
+     11. `variant_info`: &-separated values for each observed _de novo_ mutation in this gene. Each value contains the following pipe-delimited information: 
+         1. variant chromosome
+         2. variant reference allele
+         3. variant position on chromosome
+         4. variant alternate allele
+         5. two-letter code specifying the variant type (`CS` = coding SNV, `CI` = coding indel, `IS` = intronic SNV, `II` = intronic indel)
+         6. variant functionality score
+         7. variant inheritance (i.e., `DN`)
+         8. input variant file name
+     12. `FDR_xx`: columns indicating whether the gene passed specific FDR thresholds as specified in the command line (default: 0.05, 0.1)
 
-: pipe-delimited variant location (chromosome, position, reference allele, alternate allele), variant type (CS, CI, IS, II), variant functionality score, inheritance (i.e., `DN`), input file name(s)
-     12. `FDR`: booleans (True, False) indicating whether a gene passes the FDR control at each level specified.
-
-2. `{prefix}_out_variant_count.txt` contains a header indicating variant functionality and MAF thresholds used and four tab-delimited rows with four columns: 
+2. `{prefix}_denovo_variant_distribution.txt` contains a header indicating variant functionality and MAF thresholds used and four tab-delimited rows with four columns: 
      - `inheritance`: in this case, always `DN` for _de novo_
-     - `variant_annotation`: a two-letter code specifying the variant type: `CS`= coding SNV, `CI`= coding indel, `IS`= intronic SNV, `II`=intronic indel
-     - `variant_count`: comma-separated list of number of variants of this type and inheritance per proband
-     - `frequency`: the number of samples containing the minimum allowed number of variants of this type and inheritance
+     - `variant_type`: a two-letter code specifying the variant type: `CS`= coding SNV, `CI`= coding indel, `IS`= intronic SNV, `II`=intronic indel
+     - `variant_count`: an observed exact number of de novo mutations of this type observed in a sample
+     - `number_samples`: the number of samples containing this exact number of de novo mutations of this type
 
-3. `{prefix}_out_varcount_sums_DN.txt` contains four tab-delimited rows with four columns: 
+3. `{prefix}_denovo_variant_counts.txt` contains four tab-delimited rows with four columns: 
      - `inheritance`: always `DN`
-     - `variant_annotation`: two-letter code specifying variant type (`CS`, `CI`, `IS`, or `II` as above)
-     - `variant_count`: total number of variants of this type and inheritance across the entire cohort
+     - `variant_type`: two-letter code specifying variant type (`CS`, `CI`, `IS`, or `II` as above)
+     - `denovo_mutation_count`: total number of variants of this type and inheritance across the entire cohort
 
-4. `{prefix}_out_muttargs_list_DN_ID.txt` contains per-gene tab-delimited rows with three columns: 
-   * `variant_annotation`: two-letter code specifying variant type (`CS`, `CI`, `IS`, or `II` as above)
-   * `ensembl_id`: Ensembl gene ID 
-   * `muttargs`: comma-separated list of mutational targets computed for each variant of the specified type in the specified gene
+4. `{prefix}_denovo_mutational_targets.txt` contains per-gene tab-delimited rows with three columns: 
+   * `variant_type`: two-letter code specifying variant type (`CS`, `CI`, `IS`, or `II` as above)
+   * `ensembl_gene_id`: Ensembl gene ID 
+   * `per_patient_mutational_targets`: comma-separated list of mutational targets computed for each variant of the specified type in the specified gene
 

@@ -9,7 +9,7 @@ RamediesDN is an ultra-fast, resource-efficient algorithm for assessing whether 
 ## :cyclone: Quick Run
 
 ```bash
-python ramediesDN.py --i=/full/path/to/github/repo/RaMeDiES/test --o=test
+python ramediesDN.py --i=/full/path/to/github/repo/RaMeDiES/test/input --o=test
 ```
 
 > :warning: By default, all properly-formatted and processed files within the directory specified by `--i` will be considered. Other file types are ignored. You must remove processed input files from this directory to exclude them. 

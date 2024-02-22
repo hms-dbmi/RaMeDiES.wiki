@@ -18,7 +18,8 @@ python ramediesCH.py --i=/full/path/to/github/repo/RaMeDiES/test/input --o=test
 > :warning: By default, all properly-formatted and processed files within the directory specified by `--i` will be considered. **You MUST REMOVE processed input files from this directory that correspond to individuals from families with genetic evidence of consanguinity.** 
 >
 > :exclamation: **Expected output files for our provided input test files can be found in `test/output/`.**
-
+>
+> *Running on our provided test data, on a single 2.60GHz core with 0.5GB of RAM, should take about 2 minutes, 45 seconds.*
 ## :cyclone: Expected Output Files
 
 1. `{prefix}_comphet_cohort_recurrence.txt` contains resulting per-gene unadjusted P-values. The Bonferroni correction factor (should be ~16354, the number of non-overlapping autosomal protein-coding genes) is printed to screen and can be used to conservatively adjust P-values.

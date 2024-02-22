@@ -21,6 +21,8 @@ python ramediesCH_IND.py --i=/full/path/to/github/repo/RaMeDiES/test/input --o=t
 > :warning: By default, all properly-formatted and processed files within the directory specified by `--i` will be considered. **You MUST REMOVE processed input files from this directory that correspond to individuals from families with genetic evidence of consanguinity.** 
 >
 > :exclamation: **Expected output file for our provided input test files can be found in `test/output/`.**
+>
+> *Running on our provided test data, on a single 2.60GHz core with 0.5GB of RAM, should take about 3 minutes, 15 seconds.*
 
 ## :cyclone: Expected Output File
 

@@ -16,6 +16,8 @@ python ramediesCH.py --i=/full/path/to/github/repo/RaMeDiES/test/input --o=test
 > :warning: Processed input variant files *must include* the inheritance column with `mom` or `dad` specified per variant. 
 > 
 > :warning: By default, all properly-formatted and processed files within the directory specified by `--i` will be considered. **You MUST REMOVE processed input files from this directory that correspond to individuals from families with genetic evidence of consanguinity.** 
+>
+> :exclamation: **Expected output files for our provided input test files can be found in `test/output/`.**
 
 ## :cyclone: Expected Output Files
 
@@ -32,8 +34,6 @@ The following two summary statistics output files are created by default and can
 5. `{prefix}_comphet_mutational_targets.txt` contains per-gene, per-patient mutational targets for all compound heterozygous variants present in the input variant files.
 
 Details about each of these output files are listed below in the [Output File Details](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-compound-heterozygosity#output-file-details) section. 
-
-> :exclamation: **Expected output files for our provided input test files can be found in `test/output/`.**
 
 ## :cyclone: Parameters
 

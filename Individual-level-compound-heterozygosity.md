@@ -19,6 +19,8 @@ python ramediesCH_IND.py --i=/full/path/to/github/repo/RaMeDiES/test/input --o=t
 > :warning: Processed input variant files *must include* the inheritance column with `mom` or `dad` specified per variant. 
 > 
 > :warning: By default, all properly-formatted and processed files within the directory specified by `--i` will be considered. **You MUST REMOVE processed input files from this directory that correspond to individuals from families with genetic evidence of consanguinity.** 
+>
+> :exclamation: **Expected output file for our provided input test files can be found in `test/output/`.**
 
 ## :cyclone: Expected Output File
 
@@ -30,7 +32,15 @@ Only one output file, `{prefix}_CH_IND_result.txt` is produced, with a header co
 5. `P_cond` uncorrected P-value conditional on the observation of a compound heterozygous variant pair; these values are expected to be uniformly distributed under the null. 
 6. `y_stat`: compound heterozygous variant mutational target of the least expected compound heterozygous variant observed in this individual
 7. `poisson_lambda`: expected count of compound heterozygous variant pairs in this individual
-8. `variant_info`: pipe-delimited standard VCF information, variant type (first variant) & variant type (second variant), variant functionality score (first variant) & variant functionality score (second variant), inheritance (first variant) & inheritance (second variant), VCF name
+8. `variant_info`: pipe-limited information for the paternally- then maternally-inherited variants making up this compound heterozygous variant pair (separated by an `&`): 
+      1. variant chromosome
+      2. reference allele
+      2. variant position
+      4. alternate allele
+      5. two-letter code specifying the variant type (`CS` = coding SNV, `CI` = coding indel, `IS` = intronic SNV, `II` = intronic indel)
+      6. variant functionality score
+      7. variant inheritance (first value in the `&`-delimited pair is `P` for paternal, and second value will be `M` for maternal)
+      8. input variant file name
 
 ## :cyclone: Parameters
 

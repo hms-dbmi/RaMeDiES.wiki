@@ -24,7 +24,7 @@ python ramediesCH_IND.py --i=/full/path/to/github/repo/RaMeDiES/test/input --o=t
 
 ## :cyclone: Expected Output File
 
-Only one output file, `{prefix}_CH_IND_result.txt` is produced, with a header containing the Bonferroni correction factor and one row for each gene containing a compound heterozygous variant pair in a patient with the following eight tab-delimited columns each: 
+Only one output file, `{prefix}_comphet_individual_level.txt` is produced, with a header containing the Bonferroni correction factor and one row for each gene containing a compound heterozygous variant pair in a patient with the following eight tab-delimited columns each: 
 1. `file_name`: input filename where this compound heterozygous variant pair was observed
 2. `ensembl_gene_id`: Ensembl gene ID
 3. `gene_name`: HGNC gene name

@@ -3,7 +3,7 @@
 Our RaMeDiES statistical tools require separate, tab-delimited variant files *for each patient in your dataset*. Here we provide details about the specific input file format and scripts for processing your variant files for use with our framework. 
 
 ## :cyclone: Final variant file format
-The input files for all RaMeDiES tools have **EIGHT** required and **SIX** optional (but strongly suggested) tab-delimited columns. An uncommented header line must specify these exact column names, but they can be in any order. Other columns, including incorrectly named columns, and lines beginning with `#` will be ignored.
+The input files for all RaMeDiES tools have **EIGHT** required and **SIX** optional (but strongly suggested) tab-delimited columns. An uncommented header line must specify these exact column names, but they can be in any order. Other columns, including incorrectly named columns, and lines beginning with `#` will be ignored. Examples of properly formatted input files can be found in the `test/input/` directory in [our repository](https://github.com/hms-dbmi/RaMeDiES/tree/main/test/input).
 
 | column name | description | example value | 
 | ------ | --- | --- | 

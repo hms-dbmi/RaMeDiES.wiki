@@ -57,7 +57,7 @@ Print all parameters by running `python ramediesCH.py --help`.
 | `--metadata_run_mode` | Run a meta-analysis on the summary statistics files produced by default or when `--metadata_write_mode` was enabled. If this flag is set, `--i` is ignored, and parameter `--M` must be set. | 
 | `--M <>` | Comma-separated list of full paths to summary statistics output files. Required if `--metadata_run_mode` is enabled. | 
 
-:exclamation: We highly recommend imposing variant functionality and MAF constraints, because ramediesCH assumes that a single gene harbors at most one compound heterozygous variant pair in any given individual. The expected number of inherited, rare variants per gene (that could contribute to a compound heterozygous configuration) increases with more lenient variant functionality constraints. Note that these constraints are stricter in the compound heterozygous case than those applied in the _de novo_ case. We filter by CADD and SpliceAI scores in our implementation, but you can change this by [customizing the configuration file](https://github.com/hms-dbmi/RaMeDiES/wiki/Custom-configuration). 
+:exclamation: We highly recommend imposing variant functionality and MAF constraints, because ramediesCH assumes that a single gene harbors at most one compound heterozygous variant pair in any given individual. The expected number of inherited, rare variants per gene (that could contribute to a compound heterozygous configuration) increases with more lenient variant functionality constraints. Note that these constraints are stricter in the compound heterozygous case than those applied in the _de novo_ case. 
 
 ## :cyclone: Meta-Analysis Mode
 

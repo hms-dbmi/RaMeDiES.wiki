@@ -52,7 +52,7 @@ Print all parameters by running `python ramediesCH.py --help`.
 | `--MAF <>` | :exclamation: Maximal MAF (minor allele frequency) allowed for all variants. A "MAF" column must be present in the preprocessed variant files. Default: -1 (no filter) | 
 | `--suppress_indels <>` | Flag to exclude indel variants | 
 | `--metadata_write_mode` | Flag to output *only* meta-analysis files (output by default) and not the final cohort-level recurrence results file. Will produce an error if paired with `--metadata_run_mode`. | 
-| `--N_probands <>` | If `--metadata_write_mode` is enabled, this parameter indicates the number of probands and is required for downstream false diagnosis rate estimates. Default: -1 (no false diagnosis rates estimated) | 
+| `--N_probands <>` | If `--metadata_run_mode` is enabled, this parameter indicates the number of total number of probands (across all input summary statistic files) and is required for downstream false diagnosis rate estimates. Default: -1 (no false diagnosis rates estimated) | 
 | `--force_overwrite` | Overwrite existing output files if they already exist. This flag has no impact if `--metadata_run_mode` is enabled. | 
 | `--metadata_run_mode` | Run a meta-analysis on the summary statistics files produced by default or when `--metadata_write_mode` was enabled. If this flag is set, `--i` is ignored, and parameter `--M` must be set. | 
 | `--M <>` | Comma-separated list of full paths to summary statistics output files. Required if `--metadata_run_mode` is enabled. | 

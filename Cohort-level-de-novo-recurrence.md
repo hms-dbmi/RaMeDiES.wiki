@@ -125,7 +125,7 @@ This will produce an output file `joint_denovo_cohort_recurrence.txt` with a ran
          8. input variant file name
      12. `FDR_xx`: columns indicating whether the gene passed specific FDR thresholds as specified in the command line (default: 0.05, 0.1)
 
-2. `{prefix}_denovo_variant_distribution.txt` contains a header indicating variant functionality and MAF thresholds used and four tab-delimited rows with four columns: 
+2. `{prefix}_denovo_variant_distribution.txt` contains a header indicating variant functionality and MAF thresholds used and tab-delimited rows with four columns: 
      - `inheritance`: in this case, always `DN` for _de novo_
      - `variant_type`: a two-letter code specifying the variant type: `CS`= coding SNV, `CI`= coding indel, `IS`= intronic SNV, `II`=intronic indel
      - `variant_count`: an observed exact number of de novo mutations of this type observed in a sample

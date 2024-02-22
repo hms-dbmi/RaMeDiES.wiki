@@ -13,6 +13,8 @@ python ramediesDN.py --i=/full/path/to/github/repo/RaMeDiES/test/input --o=test
 ```
 
 > :warning: By default, all properly-formatted and processed files within the directory specified by `--i` will be considered. Other file types are ignored. You must remove processed input files from this directory to exclude them. 
+>
+> :exclamation: **Expected output files for our provided input test files can be found in `test/output/`.**
 
 ## :cyclone: Expected output files
 1. `{prefix}_denovo_cohort_recurrence.txt` contains resulting per-gene P-values with indications for genes that passed the weighted FDR thresholds specified. The Bonferroni correction factor (should be ~16,354) is printed to screen and can be used to conservatively adjust P-values and weighted Q-values present in this file. 

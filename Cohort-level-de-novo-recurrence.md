@@ -46,8 +46,8 @@ Print all parameters by running `python ramediesDN.py --help`.
 | `--FDR <>` | Comma-separated FDR thresholds for output reporting. Default: 0.05,0.1 |
 | `--suppress_indels`  | Flag to exclude indel variants |
 |  `--metadata_write_mode` | Flag to output _only_ meta-analysis files (see items 3 and 4 in [Expected Output Files](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence#expected-output-files) section). Will produce an error if paired with `--metadata_run_mode`. |
-| `--N_probands <>`  | If `--metadata_write_mode` is enabled, this parameter indicates the number of probands and is required for false diagnosis rate estimates. Default: -1 (no false diagnosis rate estimated). | 
- | `--metadata_run_mode`  | Run a meta-analysis on previously-computed `{prefix}_out_varcount_sums_DN.txt` and `{prefix}_out_muttargs_list_DN_ID.txt` files. If this flag is set, parameter `--i` is ignored, and parameter `--M` must be set (see below). |
+| `--N_probands <>`  | If `--metadata_run_mode` is enabled, this parameter indicates the number of probands *across all input files* and is required for false diagnosis rate estimates. Default: -1 (no false diagnosis rate estimated). | 
+ | `--metadata_run_mode`  | Run a meta-analysis on previously-computed `{prefix}_denovo_variant_counts.txt` and `{prefix}_denovo_mutational_targets.txt` files. If this flag is set, parameter `--i` is ignored, and parameter `--M` must be set (see below). |
 |  `--force_overwrite`   |  Overwrite existing output files with the same name. This flag has no impact if `--metadata_run_mode` is enabled. |
 | `--M <>` | Comma-separated list of meta-analysis output files. Required if `--metadata_run_mode` is enabled |
 
@@ -93,6 +93,14 @@ python ramediesDN.py \
 --FDR=0.01,0.05,0.1
 ```
 
+This will produce an output file `joint_denovo_cohort_recurrence.txt` with a ranked list of genes containing de novo variants across both datasets together.  
+
+> :warning: Parameter `--M` must contain paths to directories *but end with the prefix used for the output files*. The parameter above expects four files in the following locations: 
+>  * `/path/to/first/dataset1_denovo_variant_counts.txt`
+>  * `/path/to/first/dataset1_denovo_mutational_targets.txt`
+>  * `/path/to/second/dataset2_denovo_variant_counts.txt`
+>  * `/path/to/second/dataset2_denovo_mutational_targets.txt`
+
 ## :cyclone: Output File Details
 
 1. `{prefix}_denovo_cohort_recurrence.txt` contains per-gene tab-delimited rows with 12 columns: 
@@ -123,7 +131,7 @@ python ramediesDN.py \
      - `variant_count`: an observed exact number of de novo mutations of this type observed in a sample
      - `number_samples`: the number of samples containing this exact number of de novo mutations of this type
 
-3. `{prefix}_denovo_variant_counts.txt` contains four tab-delimited rows with four columns: 
+3. `{prefix}_denovo_variant_counts.txt` contains four tab-delimited rows with three columns: 
      - `inheritance`: always `DN`
      - `variant_type`: two-letter code specifying variant type (`CS`, `CI`, `IS`, or `II` as above)
      - `denovo_mutation_count`: total number of variants of this type and inheritance across the entire cohort

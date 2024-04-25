@@ -3,16 +3,13 @@
 Here you will find details about 
 
 * [Preparing your input variant data](https://github.com/hms-dbmi/RaMeDiES/wiki/Variant-data-input)
+* [Finding pathways enriched for variants across patient subgroups](https://github.com/hms-dbmi/RaMeDiES/wiki/Pathway-analysis)
 
 as well as how to run our three statistical models
 
 * [Cohort-level _de novo_ recurrence](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence)
 * [Cohort-level compound heterozygous variant recurrence](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-compound-heterozygosity)
 * [Individual-level compound heterozygosity](https://github.com/hms-dbmi/RaMeDiES/wiki/Individual-level-compound-heterozygosity)
-
-and details about 
-
-* [Pathways enriched for variants across patient subgroups](https://github.com/hms-dbmi/RaMeDiES/wiki/Pathway-analysis)
 
 ## Meta-analyze your data with RaMeDiES!
 

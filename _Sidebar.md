@@ -6,3 +6,4 @@
   * ### [_De novo_ recurrence](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence)
   * ### [Comphet recurrence](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-compound-heterozygosity)
   * ### [Individual comphets](https://github.com/hms-dbmi/RaMeDiES/wiki/Individual-level-compound-heterozygosity)
+* ### [Pathway analysis](https://github.com/hms-dbmi/RaMeDiES/wiki/Pathway-analysis)

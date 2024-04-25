@@ -10,6 +10,10 @@ as well as how to run our three statistical models
 * [Cohort-level compound heterozygous variant recurrence](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-compound-heterozygosity)
 * [Individual-level compound heterozygosity](https://github.com/hms-dbmi/RaMeDiES/wiki/Individual-level-compound-heterozygosity)
 
+and details about 
+
+* [Pathways enriched for variants across patient subgroups](https://github.com/hms-dbmi/RaMeDiES/wiki/Pathway-analysis)
+
 ## Meta-analyze your data with RaMeDiES!
 
 Our statistical models operate at the level of mutational targets, [enabling cross-cohort analyses](https://github.com/hms-dbmi/RaMeDiES/wiki/Metaanalyses) of rare disease patients which will be essential for improved disease gene discovery and diagnosis!  

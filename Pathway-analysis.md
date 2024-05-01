@@ -15,19 +15,22 @@ To mitigate this issue, we first initially consider groups of patients with simi
 
 We compute all-against-all semantic similarity of patients' HPO phenotype terms using [Phrank](https://pubmed.ncbi.nlm.nih.gov/29997393/), for which [open-source code](https://bitbucket.org/bejerano/phrank/src/master/) is available. 
 
-1. Download [Phrank Python code](https://bitbucket.org/bejerano/phrank/src/master/) from Bitbucket. 
-2. (Optional) Update four files in the `/phrank/demo/data/` folder to those found in this repository: `https://github.com/hms-dbmi/RaMeDiES/tree/main/data/phrank`
-   * `pheno_to_disease_2021-11-22.txt`
-   * `gene_to_disease_2021-11-22.txt`
-   * `phenotype_to_gene_2021-11-22.txt`
-   * `hpo_dag_2021-11-22.txt`
-3. Create a tab-delimited file (called `udn_patient_hpoterms.tsv` in our implementation) with the following columns: 
-   * `sample_id` corresponding to a unique patient, e.g., UDN123456 
-   * `affected_status` with a string indicating `affected`, `unaffected`, or `unknown`; only affected patients are considered
-   * `hpo_id` with no spaces and prefixed with "HP:", e.g., HP:0004209
-   * `hpo_name` is optional, e.g., `Clinodactyly of the 5th finger`
-   * `status` indicating if the HPO term is present (True) or absent (False); only True terms are considered
-   * `quality_flag` indicating PASS if the HPO terms should be considered; some artifactual HPO terms or those obtained from questionable procedures can be excluded; only PASS terms are considered
+1. Download the relevant [Phrank Python scripts](https://bitbucket.org/bejerano/phrank/src/master/) from Bitbucket into this working directory as follows:
+   ```bash
+   RAMEDIES_REPO=/full/path/to/github/repo/RaMeDiES
+   mkdir -p $RAMEDIES_REPO/phrank
+   wget -O $RAMEDIES_REPO/phrank/__init__.py https://bitbucket.org/bejerano/phrank/raw/7e0adbbe07cb12589ddba730565d283f6f06507e/phrank/__init__.py
+   wget -O $RAMEDIES_REPO/phrank/utils.py https://bitbucket.org/bejerano/phrank/raw/7e0adbbe07cb12589ddba730565d283f6f06507e/phrank/utils.py
+
+   ```
+ 
+2. Create a tab-delimited file (called `test_patient_hpoterms.tsv` in our implementation) with the following columns: 
+   * **Required:** `sample_id` corresponding to a unique patient, e.g., UDN123456 
+   * **Required:** `hpo_id` with no spaces and prefixed with "HP:", e.g., HP:0004209
+   * (optional) `affected_status` with a string indicating `affected`, `unaffected`, or `unknown`; only affected patients are considered
+   * (optional) `hpo_name` full name of HPO term, e.g., `Clinodactyly of the 5th finger`
+   * (optional) `hpo_status` indicating if the HPO term is present (True) or absent (False); only True terms are considered
+   * (optional) `quality_flag` indicating PASS if the HPO terms should be considered; some artifactual HPO terms or those obtained from questionable procedures can be excluded; only PASS terms are considered
 
 ```python
 def pairwise_phrank_similarity(hpo_file='udn_patient_hpoterms.tsv', out_file='udn_pairwise_similarity.tsv'):

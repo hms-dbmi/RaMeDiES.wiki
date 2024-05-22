@@ -20,12 +20,12 @@ python ramediesDN.py --i=/full/path/to/github/repo/RaMeDiES/test/input --o=test
 
 ## :cyclone: Expected output files
 1. `{prefix}_denovo_cohort_recurrence.txt` contains resulting per-gene P-values with indications for genes that passed the weighted FDR thresholds specified. The Bonferroni correction factor (should be ~16,354) is printed to screen and can be used to conservatively adjust P-values and weighted Q-values present in this file. 
-2. `{prefix}_denovo_variant_distribution.txt` contains the distribution of per-individual total de novo mutation counts by variant type (to enable basic quality control).
+2. `{prefix}_denovo_variant_distribution.txt` contains the distribution of per-individual total _de novo_ mutation counts by variant type (to enable basic quality control).
 
 The following two summary statistics output files are created by default and can be used as input for running in [meta-analysis mode](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence#metadata-mode). 
 
-3. `{prefix}_denovo_variant_counts.txt` contains total numbers (across the cohort) of de novo mutations by variant type. 
-4. `{prefix}_denovo_mutational_targets.txt` contains per-gene mutational targets for all de novo mutations present across processed input variant files.
+3. `{prefix}_denovo_variant_counts.txt` contains total numbers (across the cohort) of _de novo_ mutations by variant type. 
+4. `{prefix}_denovo_mutational_targets.txt` contains per-gene mutational targets for all _de novo_ mutations present across processed input variant files.
 
 Details about each of these output files are listed below in the [Output File Details](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence#output-file-details) section.
 
@@ -40,7 +40,8 @@ Print all parameters by running `python ramediesDN.py --help`.
 | `--i <>`                |  Input directory containing [preprocessed variant files](https://github.com/hms-dbmi/RaMeDiES/wiki/Variant-data-input). |
 | `--o <>` | Prefix for the output files. Default: `DN_result` | 
 |  `--no_qual_track`  | Do not use the Roulette-derived quality control column for filtering. This flag should be used only if the input variant files have already been QCed and contain highly-confident variants. |
-|  `--CADD_thr <>` |  :exclamation: Minimal CADD (non-Phred-scaled) score allowed for coding variants. Default: 0.5 |
+|  `--coding_score`  | Variant functionality score type to assign to coding variants. Options: [CADD, REVEL, AlphaMissense, PrimateAI3D, MisFitS, MisFitD, PrimatePhyloP, MammalPhyloP]. Default: CADD |
+|  `--coding_thr <>` |  :exclamation: Minimal variant functionality score allowed for coding variants. Default: 0.5 for CADD (non-Phred-scaled), 0.2 for REVEL, 0.1 for AlphaMissense, 0.3 for PrimateAI3D, 0.5 for MisFitD, 0.01 for MisFitS, -5 for PrimatePhyloP, 0.0 for MammalPhyloP |
 | `--SAI_thr <>`  | :exclamation: Minimal SpliceAI score allowed for intronic variants. Default: 0.05 |
 | `--MAF <>` | :exclamation: Maximal MAF (minor allele frequency) allowed for all variants. The "MAF" parameter must be specified. Default: -1 (no filter) |
 | `--FDR <>` | Comma-separated FDR thresholds for output reporting. Default: 0.05,0.1 |
@@ -51,7 +52,9 @@ Print all parameters by running `python ramediesDN.py --help`.
 |  `--force_overwrite`   |  Overwrite existing output files with the same name. This flag has no impact if `--metadata_run_mode` is enabled. |
 | `--M <>` | Comma-separated list of meta-analysis output files. Required if `--metadata_run_mode` is enabled |
 
-:exclamation: We highly recommend imposing variant functionality and MAF constraints, because ramediesDN assumes that a single gene harbors at most one _de novo_ variant (of interest). 
+:exclamation: We highly recommend imposing variant functionality and MAF constraints (using our suggested values), because ramediesDN assumes that a single gene harbors at most one _de novo_ variant (of interest). 
+
+> :warning: **HOWEVER,** we caution against imposing too strict of a variant functionality constraint. If there is *signal* in your cohort based on your variant functionality score (i.e., you have an enrichment of high-scoring, diagnostic variants!), a very high score constraint will force ramediesDN to be sampling from your *signal* distribution rather than from the expected uniform distribution under the null. This could result in potentially inflated significance values!
 
 ## :cyclone: Meta-Analysis Mode
 
@@ -76,7 +79,7 @@ python ramediesDN.py \
 
 which will output shareable files `dataset1_denovo_variant_counts.txt`, `dataset1_denovo_mutational_targets.txt`, `dataset2_denovo_variant_counts.txt` and `dataset2_denovo_mutational_targets.txt`. 
 
-> :warning: The same score and MAF thresholds (`--CADD_thr`, `--SAI_thr`, `--MAF`) must be applied when producing the summary statistics to be used in a meta-analysis. These values are **listed** in the output files but not automatically checked for concordance.
+> :warning: The same score and MAF thresholds (`--coding_score`, `--coding_thr`, `--SAI_thr`, `--MAF`) must be applied when producing the summary statistics to be used in a meta-analysis. These values are **listed** in the output files but not automatically checked for concordance.
 > 
 > :warning: A single dataset cannot contain both exome and genome data (as the counts for variants in intronic space will only pertain to a subset of the data). 
 
@@ -93,7 +96,7 @@ python ramediesDN.py \
 --FDR=0.01,0.05,0.1
 ```
 
-This will produce an output file `joint_denovo_cohort_recurrence.txt` with a ranked list of genes containing de novo variants across both datasets together.  
+This will produce an output file `joint_denovo_cohort_recurrence.txt` with a ranked list of genes containing _de novo_ variants across both datasets together.  
 
 > :warning: Parameter `--M` must contain paths to directories *but end with the prefix used for the output files*. The parameter above expects four files in the following locations: 
 >  * `/path/to/first/dataset1_denovo_variant_counts.txt`
@@ -128,8 +131,8 @@ This will produce an output file `joint_denovo_cohort_recurrence.txt` with a ran
 2. `{prefix}_denovo_variant_distribution.txt` contains a header indicating variant functionality and MAF thresholds used and tab-delimited rows with four columns: 
      - `inheritance`: in this case, always `DN` for _de novo_
      - `variant_type`: a two-letter code specifying the variant type: `CS`= coding SNV, `CI`= coding indel, `IS`= intronic SNV, `II`=intronic indel
-     - `variant_count`: an observed exact number of de novo mutations of this type observed in a sample
-     - `number_samples`: the number of samples containing this exact number of de novo mutations of this type
+     - `variant_count`: an observed exact number of _de novo_ mutations of this type observed in a sample
+     - `number_samples`: the number of samples containing this exact number of _de novo_ mutations of this type
 
 3. `{prefix}_denovo_variant_counts.txt` contains four tab-delimited rows with three columns: 
      - `inheritance`: always `DN`

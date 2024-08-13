@@ -51,11 +51,14 @@ Only one output file, `{prefix}_comphet_individual_level.txt` is produced, with 
 | `-h`, `--help` | Show help message and exit | 
 | `--variant_annots` <> | Types of variants considered; `C` for coding, `I` for intronic. Default: `CI` | 
 | `--i` <> | Input directory containing [preprocessed variant files](https://github.com/hms-dbmi/RaMeDiES/wiki/Variant-data-input). Must end with a forward slash `/`. |
-| `--o` <> | Prefix for the output files. Default: `out` |
+| `--o` <> | Prefix for the output files. Default: `CHIND_result` |
 | `--no_qual_track` | Do not use the Roulette-derived quality control column for filtering. This flag should be used only if the input variant files have already been QCed and contain highly-confident variants. |
-| `--CADD_thr <>` | :exclamation: Minimal CADD (non-Phred-scaled) score allowed for coding variants. Default: 1.5 | 
-| `--SAI_thr <>` | :exclamation: Minimal SpliceAI score allowed for intronic variants. Default: 0.15 | 
-| `--MAF <>` | :exclamation: Maximal MAF (minor allele frequency) allowed for all variants. A "MAF" column must be present in the preprocessed variant files. Default: -1 (no filter) | 
+|  `--coding_score`  | Variant functionality score type to assign to coding SNP variants. Options: [CADD, REVEL, AlphaMissense, PAI3D]. Default: CADD |
+|  `--coding_snv_thr <>` |  :exclamation: Minimal variant functionality score allowed for coding SNP variants. Default: 0.5 for CADD (non-Phred-scaled). Suggested alternative values are 0.2 for REVEL, 0.1 for AlphaMissense and 0.3 for PrimateAI3D. |
+|  `--coding_indel_thr <>` |  :exclamation: Minimal variant functionality score allowed for coding indel variants. Default: 0.5 for CADD (non-Phred-scaled), which is the only currently supported deleteriousness score for coding indels. |
+| `--SAI_thr <>`  | :exclamation: Minimal SpliceAI score allowed for intronic variants. Default: 0.05 |
+| `--MAF <>` | :exclamation: Maximal MAF (minor allele frequency) allowed for all variants. The "MAF" parameter must be specified. Default: -1 (no filter) |
+| `--missense_run`  | Flag to including only coding SNVs with a missense impact; this option is required when using REVEL, AlphaMissense, or PrimateAI3D which only score missense SNVs. |
 | `--suppress_indels <>` | Flag to exclude indel variants | 
 
 :exclamation: We highly recommend imposing variant functionality and MAF constraints, because the expected number of inherited, rare variants per gene (that could contribute to a compound heterozygous configuration) increases with more lenient variant functionality constraints. We filter by CADD and SpliceAI scores in our implementation. 

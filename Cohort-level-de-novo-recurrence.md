@@ -75,7 +75,7 @@ Disease genes with a _de novo_ mode of inheritance are expected to be under stro
 * `MisFit_sgene_mis`: per-gene MisFit missense estimates ([Zhao et al., 2023](https://pubmed.ncbi.nlm.nih.gov/38168397/))
 * `MisFit_sgene_ptv`: per-gene MisFit protein-truncating variant estimates ([Zhao et al., 2023](https://pubmed.ncbi.nlm.nih.gov/38168397/))
 * `Mouse_knockout`: gene stratification based on phenotypes of mouse knockouts as reported in [IMPC](https://www.mousephenotype.org/). Per-gene phenotype information was categorized into *lethal*, *subviable*, *viable*, and *experiment not performed*, and weights were calculated for each category based on the overrepresentation of OMIM dominant genes.
-* `OMIM_dom` only [OMIM dominant genes](https://www.omim.org/) are considered in the analyses. The effective number of tests is reduced by order of magnitude.
+* `OMIM_dom` only [OMIM dominant genes](https://www.omim.org/) are considered in the analyses (i.e., all other genes are assigned a weight of 0). This eliminates the possibility of finding novel disease genes, but because the effective number of tests is reduced by order of magnitude, this may significantly boost power in purely diagnostic studies where you hope to find known disease genes that recurrently harbor _de novos_ in a cohort.
 
 ## :cyclone: Meta-Analysis Mode
 

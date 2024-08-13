@@ -40,11 +40,14 @@ Print all parameters by running `python ramediesDN.py --help`.
 | `--i <>`                |  Input directory containing [preprocessed variant files](https://github.com/hms-dbmi/RaMeDiES/wiki/Variant-data-input). |
 | `--o <>` | Prefix for the output files. Default: `DN_result` | 
 |  `--no_qual_track`  | Do not use the Roulette-derived quality control column for filtering. This flag should be used only if the input variant files have already been QCed and contain highly-confident variants. |
-|  `--coding_score`  | Variant functionality score type to assign to coding variants. Options: [CADD, REVEL, AlphaMissense, PrimateAI3D, MisFitS, MisFitD, PrimatePhyloP, MammalPhyloP]. Default: CADD |
-|  `--coding_thr <>` |  :exclamation: Minimal variant functionality score allowed for coding variants. Default: 0.5 for CADD (non-Phred-scaled), 0.2 for REVEL, 0.1 for AlphaMissense, 0.3 for PrimateAI3D, 0.5 for MisFitD, 0.01 for MisFitS, -5 for PrimatePhyloP, 0.0 for MammalPhyloP |
+|  `--coding_score`  | Variant functionality score type to assign to coding SNP variants. Options: [CADD, REVEL, AlphaMissense, PAI3D]. Default: CADD |
+|  `--coding_snv_thr <>` |  :exclamation: Minimal variant functionality score allowed for coding SNP variants. Default: 0.5 for CADD (non-Phred-scaled). Suggested alternative values are 0.2 for REVEL, 0.1 for AlphaMissense and 0.3 for PrimateAI3D. |
+|  `--coding_indel_thr <>` |  :exclamation: Minimal variant functionality score allowed for coding indel variants. Default: 0.5 for CADD (non-Phred-scaled), which is the only currently supported deleteriousness score for coding indels. |
 | `--SAI_thr <>`  | :exclamation: Minimal SpliceAI score allowed for intronic variants. Default: 0.05 |
 | `--MAF <>` | :exclamation: Maximal MAF (minor allele frequency) allowed for all variants. The "MAF" parameter must be specified. Default: -1 (no filter) |
+| `--missense_run`  | Flag to including only coding SNVs with a missense impact; this option is required when using REVEL, AlphaMissense, or PrimateAI3D which only score missense SNVs. |
 | `--FDR <>` | Comma-separated FDR thresholds for output reporting. Default: 0.05,0.1 |
+| `--gene_score <>` | Gene-based constraint score used to weight gene p-values for the weighted FDR approach. See the [Gene constraint values](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence#gene-constraint-values) section for options and details. Default: GeneBayes. |
 | `--suppress_indels`  | Flag to exclude indel variants |
 |  `--metadata_write_mode` | Flag to output _only_ meta-analysis files (see items 3 and 4 in [Expected Output Files](https://github.com/hms-dbmi/RaMeDiES/wiki/Cohort-level-de-novo-recurrence#expected-output-files) section). Will produce an error if paired with `--metadata_run_mode`. |
 | `--N_probands <>`  | If `--metadata_run_mode` is enabled, this parameter indicates the number of probands *across all input files* and is required for false diagnosis rate estimates. Default: -1 (no false diagnosis rate estimated). | 
@@ -55,6 +58,24 @@ Print all parameters by running `python ramediesDN.py --help`.
 :exclamation: We highly recommend imposing variant functionality and MAF constraints (using our suggested values), because ramediesDN assumes that a single gene harbors at most one _de novo_ variant (of interest). 
 
 > :warning: **HOWEVER,** we caution against imposing too strict of a variant functionality constraint. If there is *signal* in your cohort based on your variant functionality score (i.e., you have an enrichment of high-scoring, diagnostic variants!), a very high score constraint will force ramediesDN to be sampling from your *signal* distribution rather than from the expected uniform distribution under the null. This could result in potentially inflated significance values!
+
+## :cyclone: Gene Constraint Values
+
+Disease genes with a _de novo_ mode of inheritance are expected to be under strong selection against heterozygous loss-of-function variants. We incorporate this intuition by prioritizing genes by specific gene constraint values, using a weighted false discovery rate (FDR) procedure ([Genovese et al., 2006](https://www.jstor.org/stable/20441304)). We provide the following options for the `--gene_score=<>` parameter: 
+
+* `Genebayes`: mean of estimates of selection against heterozygous protein truncating variants ([Zeng et al., 2024](https://pubmed.ncbi.nlm.nih.gov/38977852/))
+* `Genebayes_low95`: estimates of 95% confidence interval lower bound for Genebayes ([Zeng et al., 2024](https://pubmed.ncbi.nlm.nih.gov/38977852/))
+* `s_het`: mean s<sub>het</sub> estimates ([Cassa et al., 2017](https://pubmed.ncbi.nlm.nih.gov/28369035/))
+* `s_het_low95`: estimates of 95% confidence interval lower bound for s<sub>het</sub> ([Cassa et al., 2017](https://pubmed.ncbi.nlm.nih.gov/28369035/))
+* `s_het_R`: Roulette-corrected per-gene mean s<sub>het</sub> estimates ([Seplyarskiy et al., 2023](https://pubmed.ncbi.nlm.nih.gov/38036792/))
+* `s_het_R_low95`: Roulette-corrected per-gene estimates of 95% confidence interval lower bound for s<sub>het</sub> ([Seplyarskiy et al., 2023](https://pubmed.ncbi.nlm.nih.gov/38036792/))
+* `LOEUF`: loss-of-function observed/expected upper-bound fraction (LOEUF) estimates ([Karczewski et al., 2020](https://pubmed.ncbi.nlm.nih.gov/32461654/))
+* `PhyloP_prim`: mean per-gene [Primate PhyloP](https://hgdownload.cse.ucsc.edu/goldenpath/hg38/phyloP447way/hg38.phyloP447wayPrimates.bw) score.
+* `PhyloP_mamm`: mean per-gene [447-way PhyloP](https://hgdownload.cse.ucsc.edu/goldenpath/hg38/phyloP447way/hg38.phyloP447way.bw) score.
+* `MisFit_sgene_mis`: per-gene MisFit missense estimates ([Zhao et al., 2023](https://pubmed.ncbi.nlm.nih.gov/38168397/))
+* `MisFit_sgene_ptv`: per-gene MisFit protein-truncating variant estimates ([Zhao et al., 2023](https://pubmed.ncbi.nlm.nih.gov/38168397/))
+* `Mouse_knockout`: gene stratification based on phenotypes of mouse knockouts as reported in [IMPC](https://www.mousephenotype.org/). Per-gene phenotype information was categorized into *lethal*, *subviable*, *viable*, and *experiment not performed*, and weights were calculated for each category based on the overrepresentation of OMIM dominant genes.
+* `OMIM_dom` only [OMIM dominant genes](https://www.omim.org/) are considered in the analyses. The effective number of tests is reduced by order of magnitude.
 
 ## :cyclone: Meta-Analysis Mode
 
@@ -116,7 +137,7 @@ This will produce an output file `joint_denovo_cohort_recurrence.txt` with a ran
      7. `P_dnv`: probability of observing 1+ _de novo_ mutations in this gene
      8. `poisson_lambda`: expected number of _de novo_ mutations to land in this gene
      9. `false_diagnosis_rate`: rounded upper bound on the number of expected false diagnoses associated with this gene
-     10. `s_het_weight`: normalized probability of a gene exclusively associated with dominant disorders in OMIM coming from the same s<sub>het</sub> decile
+     10. `gene_constraint_weight`: normalized probability of a gene exclusively associated with dominant disorders in OMIM coming from the same gene constraint decile
      11. `variant_info`: &-separated values for each observed _de novo_ mutation in this gene. Each value contains the following pipe-delimited information: 
          1. variant chromosome
          2. variant reference allele

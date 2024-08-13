@@ -100,7 +100,7 @@ python ramediesDN.py \
 
 which will output shareable files `dataset1_denovo_variant_counts.txt`, `dataset1_denovo_mutational_targets.txt`, `dataset2_denovo_variant_counts.txt` and `dataset2_denovo_mutational_targets.txt`. 
 
-> :warning: The same score and MAF thresholds (`--coding_score`, `--coding_thr`, `--SAI_thr`, `--MAF`) must be applied when producing the summary statistics to be used in a meta-analysis. These values are **listed** in the output files but not automatically checked for concordance.
+> :warning: The same deleteriousness score (`--coding_score`) and variant thresholds (`--coding_snv_thr`, `--coding_indel_thr`, `--SAI_thr`, `--MAF`) must be applied when producing the summary statistics to be used in a meta-analysis. These values are **listed** in the output files but not automatically checked for concordance.
 > 
 > :warning: A single dataset cannot contain both exome and genome data (as the counts for variants in intronic space will only pertain to a subset of the data). 
 

@@ -64,11 +64,11 @@ Print all parameters by running `python ramediesDN.py --help`.
 Disease genes with a _de novo_ mode of inheritance are expected to be under strong selection against heterozygous loss-of-function variants. We incorporate this intuition by prioritizing genes by specific gene constraint values, using a weighted false discovery rate (FDR) procedure ([Genovese et al., 2006](https://www.jstor.org/stable/20441304)). We provide the following options for the `--gene_score=<>` parameter: 
 
 * `Genebayes`: mean of estimates of selection against heterozygous protein truncating variants ([Zeng et al., 2024](https://pubmed.ncbi.nlm.nih.gov/38977852/))
-* `Genebayes_low95`: estimates of 95% confidence interval lower bound for Genebayes ([Zeng et al., 2024](https://pubmed.ncbi.nlm.nih.gov/38977852/))
+* :grey_exclamation: `Genebayes_low95`: estimates of 95% confidence interval lower bound for Genebayes ([Zeng et al., 2024](https://pubmed.ncbi.nlm.nih.gov/38977852/))
 * `s_het`: mean s<sub>het</sub> estimates ([Cassa et al., 2017](https://pubmed.ncbi.nlm.nih.gov/28369035/))
-* `s_het_low95`: estimates of 95% confidence interval lower bound for s<sub>het</sub> ([Cassa et al., 2017](https://pubmed.ncbi.nlm.nih.gov/28369035/))
+* :grey_exclamation: `s_het_low95`: estimates of 95% confidence interval lower bound for s<sub>het</sub> ([Cassa et al., 2017](https://pubmed.ncbi.nlm.nih.gov/28369035/))
 * `s_het_R`: Roulette-corrected per-gene mean s<sub>het</sub> estimates ([Seplyarskiy et al., 2023](https://pubmed.ncbi.nlm.nih.gov/38036792/))
-* `s_het_R_low95`: Roulette-corrected per-gene estimates of 95% confidence interval lower bound for s<sub>het</sub> ([Seplyarskiy et al., 2023](https://pubmed.ncbi.nlm.nih.gov/38036792/))
+* :grey_exclamation: `s_het_R_low95`: Roulette-corrected per-gene estimates of 95% confidence interval lower bound for s<sub>het</sub> ([Seplyarskiy et al., 2023](https://pubmed.ncbi.nlm.nih.gov/38036792/))
 * `LOEUF`: loss-of-function observed/expected upper-bound fraction (LOEUF) estimates ([Karczewski et al., 2020](https://pubmed.ncbi.nlm.nih.gov/32461654/))
 * `PhyloP_prim`: mean per-gene [Primate PhyloP](https://hgdownload.cse.ucsc.edu/goldenpath/hg38/phyloP447way/hg38.phyloP447wayPrimates.bw) score.
 * `PhyloP_mamm`: mean per-gene [447-way PhyloP](https://hgdownload.cse.ucsc.edu/goldenpath/hg38/phyloP447way/hg38.phyloP447way.bw) score.
@@ -76,6 +76,8 @@ Disease genes with a _de novo_ mode of inheritance are expected to be under stro
 * `MisFit_sgene_ptv`: per-gene MisFit protein-truncating variant estimates ([Zhao et al., 2023](https://pubmed.ncbi.nlm.nih.gov/38168397/))
 * `Mouse_knockout`: gene stratification based on phenotypes of mouse knockouts as reported in [IMPC](https://www.mousephenotype.org/). Per-gene phenotype information was categorized into *lethal*, *subviable*, *viable*, and *experiment not performed*, and weights were calculated for each category based on the overrepresentation of OMIM dominant genes.
 * `OMIM_dom` only [OMIM dominant genes](https://www.omim.org/) are considered in the analyses (i.e., all other genes are assigned a weight of 0). This eliminates the possibility of finding novel disease genes, but because the effective number of tests is reduced by order of magnitude, this may significantly boost power in purely diagnostic studies where you hope to find known disease genes that recurrently harbor _de novos_ in a cohort.
+
+> :grey_exclamation: In our experience, using the lower-bound estimate of these constraint values produces more robust sorting of longer genes, but results may be biased for shorter genes. On average, both the mean and low95 options of these gene constraint scores produce very similar enrichments of OMIM dominant genes in higher bins. 
 
 ## :cyclone: Meta-Analysis Mode
 

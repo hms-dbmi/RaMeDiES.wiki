@@ -45,11 +45,14 @@ Print all parameters by running `python ramediesCH.py --help`.
 | `-h`, `--help` | Show help message and exit | 
 | `--variant_annots` <> | Types of variants considered; `C` for coding, `I` for intronic. Default: `CI` | 
 | `--i` <> | Input directory containing [preprocessed variant files](https://github.com/hms-dbmi/RaMeDiES/wiki/Variant-data-input). |
-| `--o` <> | Prefix for the output files. Default: `out` |
+| `--o` <> | Prefix for the output files. Default: `CH_result` |
 | `--no_qual_track` | Do not use the Roulette-derived quality control column for filtering. This flag should be used only if the input variant files have already been QCed and contain highly-confident variants. | 
-| `--CADD_thr <>` | :exclamation: Minimal CADD (non-Phred-scaled) score allowed for coding variants. Default: 1.5 | 
-| `--SAI_thr <>` | :exclamation: Minimal SpliceAI score allowed for intronic variants. Default: 0.15 | 
-| `--MAF <>` | :exclamation: Maximal MAF (minor allele frequency) allowed for all variants. A "MAF" column must be present in the preprocessed variant files. Default: -1 (no filter) | 
+|  `--coding_score`  | Variant functionality score type to assign to coding SNP variants. Options: [CADD, REVEL, AlphaMissense, PAI3D]. Default: CADD |
+|  `--coding_snv_thr <>` |  :exclamation: Minimal variant functionality score allowed for coding SNP variants. Default: 0.5 for CADD (non-Phred-scaled). Suggested alternative values are 0.2 for REVEL, 0.1 for AlphaMissense and 0.3 for PrimateAI3D. |
+|  `--coding_indel_thr <>` |  :exclamation: Minimal variant functionality score allowed for coding indel variants. Default: 0.5 for CADD (non-Phred-scaled), which is the only currently supported deleteriousness score for coding indels. |
+| `--SAI_thr <>`  | :exclamation: Minimal SpliceAI score allowed for intronic variants. Default: 0.05 |
+| `--MAF <>` | :exclamation: Maximal MAF (minor allele frequency) allowed for all variants. The "MAF" parameter must be specified. Default: -1 (no filter) |
+| `--missense_run`  | Flag to including only coding SNVs with a missense impact; this option is required when using REVEL, AlphaMissense, or PrimateAI3D which only score missense SNVs. |
 | `--suppress_indels <>` | Flag to exclude indel variants | 
 | `--metadata_write_mode` | Flag to output *only* meta-analysis files (output by default) and not the final cohort-level recurrence results file. Will produce an error if paired with `--metadata_run_mode`. | 
 | `--N_probands <>` | If `--metadata_run_mode` is enabled, this parameter indicates the number of total number of probands (across all input summary statistic files) and is required for downstream false diagnosis rate estimates. Default: -1 (no false diagnosis rates estimated) | 
@@ -81,7 +84,7 @@ python ramediesCH.py \
 
 This produces shareable files `dataset1_comphet_variant_counts.txt`, `dataset1_comphet_mutational_targets.txt`, `dataset2_comphet_variant_counts.txt` and `dataset2_comphet_mutational_targets.txt`.
 
-> :warning: The same variant thresholds (`--CADD_thr`, `--SAI_thr`, `--MAF`) must be applied when producing the summary statistics to be used in a meta-analysis. This information is available in the headers of these output files but must be manually checked for concordance. 
+> :warning: The same deleteriousness score (`--coding_score`) and variant thresholds (`--coding_snv_thr`, `--coding_indel_thr`, `--SAI_thr`, `--MAF`) must be applied when producing the summary statistics to be used in a meta-analysis. This information is available in the headers of these output files but must be manually checked for concordance. 
 > 
 > :warning: A single dataset cannot contain both exome and genome data (as the intronic variant counts will pertain to only a subset of the data). 
 
@@ -94,8 +97,7 @@ python ramediesCH.py \
 --metadata_run_mode \
 --N_probands=2000 \
 --M=/path/to/first/dataset1,/path/to/second/dataset2 \
---o=joint \
---FDR=0.01,0.05,0.1
+--o=joint
 ```
 
 This will produce an output file `joint_comphet_cohort_recurrence.txt` with a ranked list of genes containing compound heterozygous variants across both datasets together.  
@@ -126,7 +128,6 @@ This will produce an output file `joint_comphet_cohort_recurrence.txt` with a ra
       6. variant functionality score
       7. variant inheritance (first value in the `&`-delimited pair is `P` for paternal, and second value will be `M` for maternal)
       8. input variant file name
-   10. `FDR_xx`: 'True' or 'False' indicating whether a gene passed the FDR control at each threshold specified
 
 2. `{prefix}_comphet_variant_distribution.txt` contains the distribution of number of samples with specific variant counts for each type of variant: 
    1. `inheritance`: `M` for maternal and `P` for paternal

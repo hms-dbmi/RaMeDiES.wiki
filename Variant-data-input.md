@@ -71,93 +71,57 @@ MAP_CHROMS=/path/to/whitespace/delimited/file/from/ucsc_chromosome_ids/to/ensemb
 TRIO_FILE=trio_files.txt
 
 # best place to store (maybe large) temporary files 
-TMP_PATH=/tmp
+tmp_path=/tmp
 
 # minimum read depth for variants you would like to consider (depends on the coverage depth of your samples)
 READ_DEPTH=10
 
-# variants that are het in child, het in mother, and absent in father
-hetmom='FORMAT/DP[0]>$READ_DEPTH && \
-FORMAT/DP[1]>$READ_DEPTH && \
-FORMAT/DP[2]>$READ_DEPTH && \
-(FORMAT/AD[0:1])/(FORMAT/DP[0])>0.2 && (FORMAT/AD[0:1])/(FORMAT/DP[0])<0.8 && \
-(FORMAT/AD[1:1])/(FORMAT/DP[1])>0.2 && (FORMAT/AD[1:1])/(FORMAT/DP[1])<0.8 && \
-(FORMAT/AD[2:1]=0 || FORMAT/AD[2:1]=".")'
+# maternally inherited variants: 
+hetmom="'FORMAT/DP[0]>$READ_DEPTH && FORMAT/DP[1]>$READ_DEPTH && FORMAT/DP[2]>$READ_DEPTH && (FORMAT/AD[0:1])/(FORMAT/DP[0])>0.2 && (FORMAT/AD[0:1])/(FORMAT/DP[0])<0.8 && (FORMAT/AD[1:1])/(FORMAT/DP[1])>0.2 && (FORMAT/AD[1:1])/(FORMAT/DP[1])<0.8 && (FORMAT/AD[2:1]=0 || FORMAT/AD[2:1]=\".\")'"
 
-# variants that are het in child, absent in mother, and het in father
-hetdad='FORMAT/DP[0]>$READ_DEPTH && \
-FORMAT/DP[1]>$READ_DEPTH && \
-FORMAT/DP[2]>$READ_DEPTH && \
-(FORMAT/AD[0:1])/(FORMAT/DP[0])>0.2 && (FORMAT/AD[0:1])/(FORMAT/DP[0])<0.8 && \
-(FORMAT/AD[1:1]=0 || FORMAT/AD[1:1]=".") && \
-(FORMAT/AD[2:1])/(FORMAT/DP[2])>0.2 && (FORMAT/AD[2:1])/(FORMAT/DP[2])<0.8'
+# paternally inherited variants:
+hetdad="'FORMAT/DP[0]>$READ_DEPTH && FORMAT/DP[1]>$READ_DEPTH && FORMAT/DP[2]>$READ_DEPTH && (FORMAT/AD[0:1])/(FORMAT/DP[0])>0.2 && (FORMAT/AD[0:1])/(FORMAT/DP[0])<0.8 && (FORMAT/AD[1:1]=0 || FORMAT/AD[1:1]=\".\") && (FORMAT/AD[2:1])/(FORMAT/DP[2])>0.2 && (FORMAT/AD[2:1])/(FORMAT/DP[2])<0.8'"
 
-# variants that are present in child and absent in both parents
-denovo='FORMAT/DP[0]>$READ_DEPTH && \
-FORMAT/DP[1]>$READ_DEPTH && \
-FORMAT/DP[2]>$READ_DEPTH && \
-(FORMAT/AD[0:1])/(FORMAT/DP[0])>0.2 && \
-(FORMAT/AD[1:1]=0 || FORMAT/AD[1:1]=".") && \
-(FORMAT/AD[2:1]=0 || FORMAT/AD[2:1]=".")'
+# putative de novos: 
+denovo="'FORMAT/DP[0]>$READ_DEPTH && FORMAT/DP[1]>$READ_DEPTH && FORMAT/DP[2]>$READ_DEPTH && (FORMAT/AD[0:1])/(FORMAT/DP[0])>0.2 && (FORMAT/AD[1:1]=0 || FORMAT/AD[1:1]=\".\") && (FORMAT/AD[2:1]=0 || FORMAT/AD[2:1]=\".\")'"
    ```
 
 ### :three: Run the following. We suggest parallelizing this step. 
 
 ```bash
 
+while IFS=$'\t' read -r trio_id samples invcf outdir; do
+   
+    echo "Trio ID: $trio_id"
+    echo "Samples: $samples"
+    echo "Input VCF: $invcf"
+    echo "Output Directory: $outdir"
+    
+    # step 1: extract the TRIO bcf
+    echo "Step 1: creating trio BCF for quick querying: ${trio_id}"
+    mkdir -p ${outdir} || exit 1
+    bcftools view -Oz --samples=${samples} --trim-alt-alleles ${invcf} > ${tmp_path}/${trio_id}.vcf.gz || exit 1
+    tabix --force ${tmp_path}/${trio_id}.vcf.gz || exit 1
 
-# for each trio: 
-trios=( $( cat ${TRIO_FILE} | awk '{print $1}' | sort | uniq ) )
-for trio_id in ${trios[@]}; do
+    bcftoofs annotate -Ou --rename-chrs=${MAP_CHROMS} ${tmp_path}/${trio_id}.vcf.gz \
+    | bcftools norm -Ou -m -any -f ${REF_FASTA} > ${tmp_path}/${trio_id}.bcf || exit 1
 
-  SAMPLES=$( grep "^$trio_id" $TRIO_FILE | awk '{print $2}' )
-  INVCF=$( grep "^$trio_id" $TRIO_FILE | awk '{print $3}' )
-  OUTDIR=$( grep "^$trio_id" $TRIO_FILE | awk '{print $4}' )
+    # step 2: extract variants uniquely inherited from mom/dad or denovos:
+    echo "Step 2: extracting maternal variants: ${trio_id}"
+    bcftools view -Oz --include "$hetmom" ${tmp_path}/${trio_id}.bcf > ${outdir}/${trio_id}.hetmom.vcf.gz || exit 1
+    tabix --force ${outdir}/${trio_id}.hetmom.vcf.gz || exit 1
 
-  # extract a trio VCF with sample columns in the correct order
-  bcftools view \
-  --samples=$SAMPLES \
-  -Oz \
-  ${INVCF} \
-  > ${TMP_PATH}/${trio_id}.trio.vcf.gz
+    echo "Step 3: extracting paternal variants: ${trio_id}"
+    bcftools view -Oz --include "$hetdad" ${tmp_path}/${trio_id}.bcf > ${outdir}/${trio_id}.hetdad.vcf.gz || exit 1
+    tabix --force ${outdir}/${trio_id}.hetdad.vcf.gz || exit 1
 
-  tabix --force ${TMP_PATH}/${trio_id}.trio.vcf.gz
+    echo "Step 4: extracting denovo variants: ${trio_id}"
+    bcftools view -Oz --include "$denovo" ${tmp_path}/${trio_id}.bcf > ${outdir}/${trio_id}.denovo.vcf.gz || exit 1
+    tabix --force ${outdir}/${trio_id}.denovo.vcf.gz || exit 1
 
-  # normalize the VCF (for annotation) and rapid querying
-  bcftools annotate \
-  --rename-chrs=${MAP_CHROMS} \
-  -Ou \
-  ${TMP_PATH}/${trio_id}.trio.vcf.gz \
-  | bcftools norm 
-  -m \
-  -any \
-  -f ${REF_FASTA} \
-  -Ou \
-  > ${TMP_PATH}/${trio_id}.trio.bcf
+    rm ${tmp_path}/${trio_id}.vcf.gz ${tmp_path}/${trio_id}.vcf.gz.tbi ${tmp_path}/${trio_id}.bcf || exit 1
 
-  # extract variants uniquely inherited from mother: 
-  bcftools view \
-  -Oz \
-  --include ${hetmom} \
-  ${TMP_PATH}/${trio_id}.trio.bcf \
-  > ${OUTDIR}/${trio_id}.hetmom.vcf.gz
-
-  # extract variants uniquely inherited from the father: 
-  bcftools view \
-  -Oz \
-  --include ${hetdad} \
-  ${TMP_PATH}/${trio_id}.trio.bcf \
-  > ${OUTDIR}/${trio_id}.hetdad.vcf.gz
-
-  # extract putative de novo variants
-  bcftools view \
-  -Oz \
-  --include ${denovo} \
-  ${TMP_PATH}/${trio_id}.trio.bcf \
-  > ${OUTDIR}/${trio_id}.denovo.vcf.gz
-
-done
-
+done < "$TRIO_FILE"
 ```
 
 ## :cyclone: Step 2: Annotate VCFs however you want! 
